@@ -3,78 +3,205 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import StickyInput from "../components/StickyInput.astro";
 import HeroSamples from "../components/HeroSamples.astro";
-import CategoryCards from "../components/CategoryCards.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import Faq from "../components/Faq.astro";
 import InternalLinks from "../components/InternalLinks.astro";
-import { PAGE_BY_SLUG } from "../lib/content.ts";
+import { PAGE_BY_SLUG, SUBSET_BY_PAGE } from "../lib/content.ts";
 const page = PAGE_BY_SLUG["instagram-caption-fonts"];
+const styles = SUBSET_BY_PAGE["instagram-caption-fonts"];
 ---
 <Base page={page}>
   <Breadcrumb items={page.breadcrumb} />
   <header class="hero">
     <h1>{page.h1}</h1>
     <p class="lede">
-      Make the first three lines of your Instagram caption stand out. Copy
-      caption-safe font styles, mix them with your hashtags, and keep the whole
-      caption readable.
+      A caption can hold 2,200 characters, but the feed shows three lines. These 36
+      styles are the ones that read well at feed size — style the hook, keep the
+      hashtags plain, and the rest of the caption does its job after the tap.
     </p>
     <HeroSamples />
   </header>
 
   <StickyInput enableCounter={page.enableCounter} max={150} />
-  <StyleGrid />
-  <CategoryCards />
+  <StyleGrid variant="subset" styleIds={styles} label="Caption-friendly styles" sub="36 styles that read at feed size" />
 
   <hr class="sep" />
 
   <article class="prose">
-    <h2>The first three lines are what people see</h2>
+    <h2>The three-line rule</h2>
     <p>
-      Instagram captions allow up to 2,200 characters, but in the feed only the
-      first three lines show before the “more” cut. That makes the opening three
-      lines the most important part of your caption. Put your styled hook there — a
-      single word or short phrase in a fancy font — and let the rest of the caption
-      unfold after the tap.
+      Instagram captions store up to 2,200 characters, but the feed renders only
+      the first three lines before inserting a “more” link. Everything after that
+      is invisible until someone taps, and most people never tap. So a caption is
+      really two documents stapled together: a three-line poster that has to work
+      on its own, and a longer body for the small share of readers who continue.
+    </p>
+    <p>
+      That split tells you where to spend styling. The poster gets the fancy font.
+      The body gets plain text, because reading four hundred words of cursive on a
+      phone is genuinely unpleasant, and because assistive technology reads
+      mathematical alphanumerics less reliably than ordinary letters. Style the
+      first impression, not the essay.
     </p>
 
-    <h2>Style the hook, keep the body plain</h2>
+    <table>
+      <thead>
+        <tr><th>Caption zone</th><th>Rendered in feed</th><th>Styling advice</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Line 1 — hook</td><td>Yes</td><td>One styled phrase, six words max</td></tr>
+        <tr><td>Line 2 — support</td><td>Yes</td><td>Plain text, adds context</td></tr>
+        <tr><td>Line 3 — lead-in</td><td>Yes</td><td>Plain, invites the tap</td></tr>
+        <tr><td>Body</td><td>Behind “more”</td><td>Plain text, normal punctuation</td></tr>
+        <tr><td>Hashtags</td><td>Behind “more”</td><td>Plain lowercase, never styled</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Writing a hook worth styling</h2>
     <p>
-      Long runs of stylized text get harder to read and can look like spam, so
-      convert only the word or phrase you want to emphasize. Type just that hook
-      into the converter, copy the styled version, and paste it into your caption in
-      place of the plain word. You can style several phrases separately; the rest of
-      the caption stays as normal text, which keeps it accessible and lets the
-      styled part stand out.
+      A styled hook works best when the words are already doing something. Three
+      shapes cover most cases. The declaration — “I stopped editing everything” —
+      sets up a story. The number — “3 years, 1 lesson” — promises structure. The
+      question — “Why does nobody say this?” — creates a gap the reader wants
+      closed. Each is short enough that a decorative style does not fight the
+      meaning, and each gives the reader a reason to hit “more”.
+    </p>
+    <p>
+      Avoid styling a full sentence. At feed size, cursive and gothic lose their
+      letter distinctions quickly, and a long run of either turns into texture
+      rather than words. Four to six words is the sweet spot; past eight, switch to
+      a plainer style or drop the styling entirely and use the bold weight instead.
     </p>
 
-    <h2>Hashtags must stay plain</h2>
+    <h2>Mixing styles without looking chaotic</h2>
     <p>
-      Leave every hashtag as plain ASCII text. Stylized characters break hashtag
-      linking and discovery, so your tag will not be clickable or searchable.
-      Convert the words around your hashtags and keep the tags themselves as normal
-      lowercase letters. The same rule applies to usernames you mention with @ —
-      keep those plain so they stay tappable.
+      Two styled elements in one caption are usually one too many. If the hook is
+      in cursive, leave the call to action plain. If the hook is plain, you can
+      afford a styled handle or a styled single word later in the body as an accent.
+      The rule of thumb is one decorated moment per caption, positioned where the
+      reader’s eye lands first.
+    </p>
+    <p>
+      When you do combine, keep the weights close. Mixing a heavy gothic hook with
+      tiny superscript body text creates a jarring rhythm; mixing bold with plain
+      reads as emphasis, which is what a caption actually needs.
     </p>
 
-    <h2>Line breaks and the “more” cut</h2>
+    <h2>Hashtags, mentions and links</h2>
     <p>
-      Line breaks you add are preserved, but Instagram collapses consecutive blank
-      lines in some views. Use a single line break between your hook and the next
-      line, and keep the styled text within the first three lines so it is visible
-      without tapping “more.” A clean structure is: styled hook on line one, a plain
-      supporting line on line two, and a lead-in on line three that invites the tap.
+      Hashtags must stay ASCII. Instagram’s parser only links tags made of ordinary
+      letters, digits and underscores, so a styled tag becomes inert text that
+      contributes nothing to discovery. The same is true for @mentions: style the
+      characters and the mention stops resolving. Links are not clickable in
+      captions at all, so there is nothing to gain by styling one — point people to
+      the bio link in plain words instead.
+    </p>
+    <p>
+      A practical pattern is to place all tags at the bottom, after three or four
+      line breaks, so the poster area stays clean and the tags are still present for
+      anyone who expands the caption.
     </p>
 
-    <h2>Pick a caption-safe style</h2>
+    <h2>Line breaks and disappearing blank lines</h2>
     <p>
-      Use a style tagged “IG safe” so it survives when you save. Cursive, bold,
-      italic and double-struck read well at caption length; gothic and bubble are
-      better for single words because they get harder to parse over a full line. If
-      a style disappears after saving, reopen the caption and try a different safe
-      variant. For the bio above your posts, the
-      <a href="/instagram-bio-fonts/">Instagram bio fonts</a> page has the
-      150-character counter and 10 ready-made layouts to match.
+      Line breaks you type are preserved, but Instagram collapses repeated blank
+      lines in some views. If you rely on a blank line for spacing, use one rather
+      than three, and check how it renders in the feed rather than only in the
+      composer. The composer is more forgiving than the feed, which is why captions
+      that look neatly spaced while drafting can look cramped once published.
+    </p>
+    <p>
+      On mobile, the return key sometimes inserts a line break inside a styled run,
+      which can split a character sequence and change how the style renders. If a
+      styled word looks broken after a line break, move the break to before or after
+      the word rather than through it.
+    </p>
+
+    <h2>Accessibility and tone</h2>
+    <p>
+      Styled text is still read by screen readers, but not always pronounceably.
+      Mathematical alphanumerics are announced by their code point names on some
+      setups, which turns a decorative hook into gibberish for a blind reader. Since
+      the hook is the one part a screen reader user hears first, keep the meaning
+      available: either write the hook in plain text and style a secondary word, or
+      repeat the key information in the plain body below the cut.
+    </p>
+    <p>
+      Tone matters too. Fancy fonts read as playful on a personal account and as
+      slightly unserious on a brand account. The same cursive hook that suits a
+      lifestyle creator can undercut a product launch. Match the style to the
+      register of the post rather than to what looks striking in isolation.
+    </p>
+
+    <h2>What the three visible lines actually cost</h2>
+    <p>
+      The feed gives you roughly 125 characters before the “more” cut, and that
+      budget includes your line breaks. A styled hook of six words uses most of the
+      first line; the second and third carry the reason to keep reading. If you spend
+      all three lines on the hook, you have nothing left to earn the tap, which is
+      why a poster made entirely of decorative text tends to underperform a plainer
+      one with a single styled phrase.
+    </p>
+    <p>
+      Write the three lines as one sentence broken across them, not as three separate
+      thoughts. A sentence that begins on line one and resolves on line three pulls
+      the eye downward and makes the cut feel like a natural pause rather than an
+      interruption.
+    </p>
+
+    <h2>Emoji, arrows and line art</h2>
+    <p>
+      Emoji survive conversion untouched, which makes them useful as anchors — a
+      consistent icon at the start of each line creates a visual rhythm without any
+      styling at all. Arrows and bullets do the same job and cost one character each.
+      The failure mode is mixing them: an emoji, an arrow and a styled font in the
+      same three lines is three systems fighting for attention.
+    </p>
+    <p>
+      Line art built from box-drawing characters is different from styled letters.
+      It is made of symbols rather than letters, so platforms do not filter it the way
+      they filter combining-mark glitch text, and it survives most pastes. It is also
+      hard to align: line art assumes a monospaced rendering, and most feeds are
+      proportional, so a carefully built frame can arrive visibly skewed on another
+      device.
+    </p>
+
+    <h2>Styling across a carousel</h2>
+    <p>
+      A carousel shares one caption across several images, which changes the
+      calculus. The hook has to work for the whole set rather than for the first
+      slide, so avoid styling a phrase that only describes the opening image. A short,
+      general hook — a two-word promise or a numbered series label — survives the
+      swipe better than a specific one.
+    </p>
+    <p>
+      If each slide needs its own label, put those labels in plain text on the images
+      themselves rather than in the caption. Caption text cannot be tied to a
+      specific slide, and styled text on an image is a design decision rather than a
+      Unicode one.
+    </p>
+    <p>
+      Reels captions behave like ordinary captions but are read in a smaller overlay
+      with more visual competition, so any styling needs to be shorter still. What
+      reads as elegant at feed size can become unreadable over moving video, where
+      the eye has less time to resolve unusual letterforms.
+    </p>
+
+    <h2>A repeatable caption template</h2>
+    <p>
+      Start with a styled hook of four to six words. Add one plain line that gives
+      the reader a reason to continue — a promise, a contradiction or a number.
+      Add a short lead-in such as “the details are below”. Then write the body in
+      plain text, and finish with hashtags after a line break. Type the hook in the
+      box above, copy a safe style, and paste it into the composer before you write
+      anything else, so the styled element is the first thing that exists rather
+      than something bolted on at the end.
+    </p>
+    <p>
+      For the bio above your posts, the
+      <a href="/instagram-bio-fonts/">instagram bio fonts</a> page has the
+      150-character counter and ten layouts. For a field-by-field breakdown of what
+      Instagram keeps, see <a href="/instagram-fonts/">instagram fonts</a>.
     </p>
   </article>
 

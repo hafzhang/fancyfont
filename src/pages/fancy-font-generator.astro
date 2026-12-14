@@ -3,86 +3,217 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import StickyInput from "../components/StickyInput.astro";
 import HeroSamples from "../components/HeroSamples.astro";
-import CategoryCards from "../components/CategoryCards.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import Faq from "../components/Faq.astro";
 import InternalLinks from "../components/InternalLinks.astro";
-import { PAGE_BY_SLUG } from "../lib/content.ts";
+import { PAGE_BY_SLUG, SUBSET_BY_PAGE } from "../lib/content.ts";
 const page = PAGE_BY_SLUG["fancy-font-generator"];
+const styles = SUBSET_BY_PAGE["fancy-font-generator"];
 ---
 <Base page={page}>
   <Breadcrumb items={page.breadcrumb} />
   <header class="hero">
     <h1>{page.h1}</h1>
     <p class="lede">
-      A free fancy font generator that runs entirely in your browser. Type once,
-      preview all 110 styles live, copy with one click — no upload, no sign-up, no
-      waiting and nothing to install.
+      Type once, preview every style at the same time, copy the one you want. The
+      conversion is a character-by-character Unicode mapping running in your
+      browser — no upload, no processing delay, nothing to install.
     </p>
     <HeroSamples />
   </header>
 
   <StickyInput enableCounter={page.enableCounter} max={150} />
-  <StyleGrid />
-  <CategoryCards />
+  <StyleGrid variant="subset" styleIds={styles} label="Try the generator" sub="36 styles, one keystroke apart" />
 
   <hr class="sep" />
 
   <article class="prose">
-    <h2>How the generator works</h2>
+    <h2>What actually happens when you type</h2>
     <p>
-      When you type, the generator maps each letter through Unicode character sets.
-      The letter “a” becomes 𝒶 in script, 𝐚 in bold serif, 𝔞 in fraktur, ⓐ in a
-      circle, and so on. All 110 styles are computed at once from the same text, so
-      the preview for every card updates instantly as you type. Because each output
-      is a string of real Unicode characters, it pastes as text anywhere normal text
-      goes.
+      There is no font involved. When you press a key, the browser fires an input
+      event for the field; the page reads the current string and, for each style,
+      walks through the characters one at a time, replacing each Latin letter with
+      the corresponding character from a different Unicode block. The letter “a”
+      becomes 𝒶 in the mathematical script block, 𝐚 in mathematical bold serif,
+      𝔞 in fraktur, ⓐ in enclosed alphanumerics. Everything else — spaces, digits,
+      punctuation, emoji, non-Latin scripts — passes through untouched.
     </p>
     <p>
-      The mapping runs entirely in your browser. Nothing is sent to a server, there
-      is no network round-trip, and the tool keeps working even if your connection
-      drops after the page has loaded. That is why it feels instant: the conversion
-      is just local character substitution, and the only work on each keystroke is
-      updating the previews on the page.
-    </p>
-
-    <h2>No font to install</h2>
-    <p>
-      A generator like this does not download or install a font file. It converts
-      your letters into Unicode characters that already exist on virtually every
-      device, so the styled text appears without anyone needing to install anything.
-      This is exactly why it works inside apps that do not let you change fonts —
-      the app never sees a custom font, it just sees text.
+      Because the mapping is a pure string transformation with no network calls,
+      the result appears within the same frame as your keystroke. There is no
+      debounce you can feel, no loading state, and no server round-trip that could
+      time out. The whole tool also keeps working when your connection drops after
+      the page has loaded.
     </p>
 
-    <h2>The character limit</h2>
+    <h2>Code points, not fonts</h2>
     <p>
-      The input accepts up to 2,200 Unicode code points, counted with the same
-      method platforms use: one emoji counts as one character even though it is
-      stored as more data. If you paste more than that, the extra is trimmed and the
-      counter turns red on pages where a counter is shown. The cap keeps conversion
-      instant even on lower-end phones — for longer text, convert it in shorter
-      chunks and paste them together in your target app.
+      The distinction matters more than it sounds. A font is a file that maps
+      characters to shapes. Unicode is the character set itself. These styles are
+      different characters that happen to be drawn in a particular way by the
+      system font already installed on the device. That is why the text survives
+      copy and paste into apps that give you no control over typography, and why
+      nobody receiving your message needs to install anything.
+    </p>
+    <p>
+      It is also why the appearance varies slightly between devices. You are not
+      shipping a design; you are shipping characters, and the operating system
+      decides how to draw them. Most of the time that difference is invisible. On
+      older devices, a rare glyph can fall back to a generic shape.
     </p>
 
-    <h2>Copying when the clipboard is blocked</h2>
+    <table>
+      <thead>
+        <tr><th>Input</th><th>Converted?</th><th>Reason</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>a–z, A–Z</td><td>Yes</td><td>Core Latin alphabet, every style maps it</td></tr>
+        <tr><td>0–9</td><td>Sometimes</td><td>Only styles with digit coverage</td></tr>
+        <tr><td>Space, punctuation</td><td>No</td><td>Stays as typed; deco styles wrap instead</td></tr>
+        <tr><td>Emoji</td><td>No</td><td>Passed through intact</td></tr>
+        <tr><td>Chinese, Japanese, Arabic, Cyrillic</td><td>No</td><td>Outside the mapped blocks</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The 2,200 character ceiling</h2>
     <p>
-      The Copy button first tries the modern clipboard API. On older browsers or
-      non-secure connections that can fail, so the button falls back to a hidden
-      text field and the classic copy command. If both fail, the output text stays
-      selected so you can press Ctrl+C on desktop or long-press on mobile to copy it
-      manually. The <a href="/fonts-copy-paste/">fonts copy paste</a> guide walks
-      through exactly how this behaves on iOS, Android and desktop.
+      The input accepts up to 2,200 Unicode code points and trims anything beyond
+      that, with the counter turning red on pages where a counter is shown. The
+      number is not arbitrary: it is roughly the length of the longest caption you
+      would realistically style, and capping it keeps the per-keystroke work
+      predictable on low-end phones, where recomputing a hundred previews over a
+      very long string would start to stutter.
+    </p>
+    <p>
+      Counting is done by code point rather than by JavaScript string length,
+      because a single emoji occupies two UTF-16 units and would otherwise be counted
+      as two characters. The visible counter therefore matches what platform
+      character limits actually enforce.
     </p>
 
-    <h2>Built to load fast</h2>
+    <h2>Copying, and what happens when it fails</h2>
     <p>
-      There are no web fonts on the page — it uses your device’s system font. Every
-      style name and sample is already in the HTML when the page loads, so you can
-      browse all 110 styles even with JavaScript turned off; JavaScript only powers
-      the live preview and the copy buttons. All 110 styles are available from day
-      one behind the “Show all” toggle, and your favorites are saved privately on
-      your device with no account required.
+      The Copy button tries three routes in order. First it asks the modern
+      clipboard API to write the string, which works in secure contexts and modern
+      browsers. If that is unavailable or rejected — older browsers, some embedded
+      webviews, or a page served over plain http — it creates a hidden text field,
+      selects its contents and runs the legacy copy command. If even that fails, the
+      styled text stays selected on screen so you can copy it manually.
+    </p>
+    <p>
+      When the clipboard write succeeds, the button confirms with “Copied!” for a
+      moment and the style is added to your recent list. Recent and favorites live
+      in your browser’s local storage, never on a server, and are hidden entirely if
+      storage is unavailable, so private browsing degrades gracefully instead of
+      erroring.
+    </p>
+
+    <h2>Why it loads fast</h2>
+    <p>
+      There are no web fonts on the page: typography uses whatever system font your
+      device already has, which removes the largest source of layout shift and
+      network delay in a typical site. All style names and sample previews are
+      rendered into the HTML at build time, so the page is useful before any script
+      runs, and the script itself is small and only responsible for the live
+      preview, copying and favorites.
+    </p>
+    <p>
+      That combination matters for the first tap. On a slow connection, a page that
+      renders a text wall before its fonts arrive feels broken; this one is readable
+      immediately because the text and its styling never needed a download.
+    </p>
+
+    <h2>Accessibility, honestly</h2>
+    <p>
+      Styled characters are real characters, so screen readers attempt to pronounce
+      them, but the results vary. Some announce mathematical alphanumerics by their
+      code point names, which sounds like gibberish; others fall back to a generic
+      reading. If your text must be understood by everyone, keep the meaning in plain
+      characters and use a styled word only as decoration that carries no
+      information on its own.
+    </p>
+    <p>
+      The generator is also fully usable with JavaScript disabled: every style and
+      its sample are in the HTML, and the text can be selected manually. The live
+      preview is an enhancement, not a requirement.
+    </p>
+
+    <h2>What the tool deliberately does not do</h2>
+    <p>
+      There is no account system, no history on a server, no export and no
+      “generated fonts” gallery. Each of those would require storing your text
+      somewhere, and storing text is precisely the thing this tool avoids. Favorites
+      and recent styles live in your browser’s local storage, and they store style
+      identifiers rather than the words you typed, so even the saved state says
+      nothing about your content.
+    </p>
+    <p>
+      The tool also does not try to invent new alphabets. Every style corresponds to
+      characters that already exist in Unicode and are already present on the
+      devices your readers use. That constraint keeps the output portable: if the
+      tool generated custom glyphs, or downloaded a font to render them, the text
+      would fall back to plain letters the moment it reached an app that had not
+      installed the same font.
+    </p>
+    <p>
+      Finally, there is no “best style” recommendation engine. Style choice depends
+      on length, platform and audience, and a tool cannot see any of those. What the
+      tool can do is show you every option against your own text at once, which is
+      the part that actually helps.
+    </p>
+
+    <h2>Browser support and older devices</h2>
+    <p>
+      The converter needs very little from a browser: a text input, a way to update
+      the page when it changes, and some form of clipboard write. Everything modern
+      supports all three. The live preview works in every browser released in the
+      last several years, and where the clipboard API is unavailable the fallback
+      selects the text so you can copy it by hand.
+    </p>
+    <p>
+      Rendering is the variable, not the script. Older devices may lack glyphs for
+      the newest blocks, so a style can display correctly on a new phone and show
+      fallback shapes on an old one — the characters are identical, only the drawing
+      differs. Mathematical alphanumerics, fullwidth forms and small capitals have
+      the widest coverage; enclosed and squared families are slightly narrower;
+      glitch styles depend on combining marks being supported at all.
+    </p>
+    <p>
+      If you support users on very old hardware, the practical advice is to prefer
+      bold, cursive, double-struck and small caps. Those four cover the vast majority
+      of what people actually want, and they are the least likely to produce a
+      missing-glyph box on a decade-old phone.
+    </p>
+
+    <h2>Input methods: paste, dictation and IME</h2>
+    <p>
+      The field handles more than typing. Pasting a block of text converts it in one
+      pass, which is the fastest way to style an existing caption. Dictation works
+      too, though speech-to-text engines sometimes insert typographic quotes and
+      dashes, and those punctuation characters do not convert — they simply pass
+      through, which is usually what you want.
+    </p>
+    <p>
+      For Chinese, Japanese and Korean input, the characters pass through unchanged
+      while any Latin letters mixed into the same string still convert. That makes it
+      possible to write a bilingual line where only the English part is styled, which
+      is a common request and works without special handling.
+    </p>
+    <p>
+      One caveat with IME composition: while you are still composing, the field
+      contains intermediate text. The preview may flicker through partial states
+      before settling, which is normal and costs nothing. If a conversion looks wrong
+      mid-composition, finish the word and it will correct itself.
+    </p>
+
+    <h2>Where to go next</h2>
+    <p>
+      To browse by look rather than by input, the
+      <a href="/fancy-font/">fancy font</a> page groups all twelve families and
+      explains the trade each one makes. To understand how copying behaves per
+      platform, see <a href="/fonts-copy-paste/">fonts copy paste</a>, and for the
+      character limits that actually bind you, see
+      <a href="/instagram-bio-fonts/">instagram bio fonts</a>.
     </p>
   </article>
 

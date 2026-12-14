@@ -53,7 +53,7 @@ export const DEFAULT_STYLE_IDS = [
 const SAMPLE = "Fancy";
 
 function note(impl: string): string {
-  return `Built from ${impl}. These are real Unicode characters, not images or CSS fonts, so nothing needs to be installed.`;
+  return `Built from ${impl}.`;
 }
 
 // ----- digit helpers -----

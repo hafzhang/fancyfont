@@ -2,46 +2,80 @@
 import { STYLES, CATEGORIES, DEFAULT_STYLE_IDS, STYLES_BY_ID } from "../lib/registry.ts";
 import StyleCard from "./StyleCard.astro";
 
+const {
+  variant = "full",
+  styleIds = [],
+  label = "Popular styles",
+  sub = "12 go-to styles to start with",
+} = Astro.props as {
+  variant?: "full" | "subset";
+  styleIds?: string[];
+  label?: string;
+  sub?: string;
+};
+
 const defaults = DEFAULT_STYLE_IDS.map((id) => STYLES_BY_ID[id]).filter(Boolean);
+const subset = styleIds.map((id) => STYLES_BY_ID[id]).filter(Boolean);
 ---
 <div data-tool>
   {/* Favorites / Recent — client-rendered only (empty node keeps SSR clean, FR-09) */}
   <div class="fr-bar" data-fr hidden></div>
 
   <div class="section-label">
-    <h2>Popular styles</h2>
-    <span class="sub">12 go-to styles to start with</span>
-  </div>
-  <div class="style-grid">
-    {defaults.map((s) => (
-      <StyleCard style={s} text={s.sample} />
-    ))}
+    <h2>{label}</h2>
+    <span class="sub">{sub}</span>
   </div>
 
-  <button class="expand-toggle" type="button" data-expand>
-    <span class="label-closed">Show all 110 styles</span>
-    <span class="label-open">Show fewer styles</span>
-  </button>
-  <div class="filter-bar" data-filter-bar hidden>
-    Showing only <strong data-filter-name></strong>
-    <button type="button" data-filter-clear>Clear filter</button>
-  </div>
+  {variant === "subset" ? (
+    <>
+      <div class="style-grid">
+        {subset.map((s) => (
+          <StyleCard style={s} text={s.sample} />
+        ))}
+      </div>
+      <p class="tool-note">
+        Every style is built from real Unicode characters, not an image or a CSS
+        font — so it pastes as text anywhere and nothing needs to be installed.
+      </p>
+    </>
+  ) : (
+    <>
+      <div class="style-grid">
+        {defaults.map((s) => (
+          <StyleCard style={s} text={s.sample} />
+        ))}
+      </div>
 
-  <section class="all-styles" aria-label="All font styles">
-    {CATEGORIES.map((cat) => {
-      const items = STYLES.filter((s) => s.category === cat.id);
-      return (
-        <div class="cat-group" id={`cat-${cat.id}`} data-cat={cat.id}>
-          <h3>{cat.name} <span class="muted">({items.length})</span></h3>
-          <div class="style-grid">
-            {items.map((s) => (
-              <StyleCard style={s} text={s.sample} />
-            ))}
-          </div>
-        </div>
-      );
-    })}
-  </section>
+      <button class="expand-toggle" type="button" data-expand>
+        <span class="label-closed">Show all 110 styles</span>
+        <span class="label-open">Show fewer styles</span>
+      </button>
+      <div class="filter-bar" data-filter-bar hidden>
+        Showing only <strong data-filter-name></strong>
+        <button type="button" data-filter-clear>Clear filter</button>
+      </div>
+
+      <section class="all-styles" aria-label="All font styles">
+        {CATEGORIES.map((cat) => {
+          const items = STYLES.filter((s) => s.category === cat.id);
+          return (
+            <div class="cat-group" id={`cat-${cat.id}`} data-cat={cat.id}>
+              <h3>{cat.name} <span class="muted">({items.length})</span></h3>
+              <div class="style-grid">
+                {items.map((s) => (
+                  <StyleCard style={s} text={s.sample} />
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+      <p class="tool-note">
+        Every style is built from real Unicode characters, not an image or a CSS
+        font — so it pastes as text anywhere and nothing needs to be installed.
+      </p>
+    </>
+  )}
 </div>
 
 <style>

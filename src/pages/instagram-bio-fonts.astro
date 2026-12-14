@@ -3,84 +3,169 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import StickyInput from "../components/StickyInput.astro";
 import HeroSamples from "../components/HeroSamples.astro";
-import CategoryCards from "../components/CategoryCards.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import Faq from "../components/Faq.astro";
 import InternalLinks from "../components/InternalLinks.astro";
 import BioExamples from "../components/BioExamples.astro";
-import { PAGE_BY_SLUG } from "../lib/content.ts";
+import { PAGE_BY_SLUG, SUBSET_BY_PAGE } from "../lib/content.ts";
 const page = PAGE_BY_SLUG["instagram-bio-fonts"];
+const styles = SUBSET_BY_PAGE["instagram-bio-fonts"];
 ---
 <Base page={page}>
   <Breadcrumb items={page.breadcrumb} />
   <header class="hero">
     <h1>{page.h1}</h1>
     <p class="lede">
-      Stylish Instagram bio ideas that fit the 150-character limit. Type your bio,
-      watch the counter, copy a safe style — plus 10 ready-made layouts you can use
-      right now.
+      A bio is 150 characters, and every line break costs one. Type yours below and
+      watch the counter stay honest while you style it — then copy one of ten
+      ready-made layouts that already fit.
     </p>
     <HeroSamples />
   </header>
 
   <StickyInput enableCounter={page.enableCounter} max={150} />
-  <StyleGrid />
-  <CategoryCards />
-
-  <hr class="sep" />
+  <StyleGrid variant="subset" styleIds={styles} label="Bio-safe styles" sub="36 styles that survive saving" />
 
   <BioExamples />
 
   <hr class="sep" />
 
   <article class="prose">
-    <h2>The 150-character limit, counted correctly</h2>
+    <h2>How the 150 characters are actually counted</h2>
     <p>
-      An Instagram bio allows 150 characters, counted in Unicode code points. That
-      means one emoji counts as one character even though it is stored as more data,
-      and each line break also counts as one. The counter on this page uses the same
-      method, so the number you see matches what Instagram will accept — keep it at
-      or below 150 and it will save.
+      Instagram counts a bio in Unicode code points, not bytes and not visible
+      letters. That single fact explains almost every “it said 150 but it would not
+      save” complaint. An emoji is one code point even though it occupies four bytes
+      in memory. A curly apostrophe is one. A letter from a mathematical alphabet is
+      one, exactly like a plain letter. And a line break is one, which is the detail
+      that quietly steals space from anyone writing a multi-line bio.
+    </p>
+    <p>
+      The counter above uses the same rule, so the number you see is the number
+      Instagram will accept. If it reads 148, you have two characters left. If it
+      turns red, you have gone over and the field will truncate or refuse on save,
+      depending on where you are editing. Treat the counter as authoritative rather
+      than the character count you see in a notes app, which often counts storage
+      units instead of visible characters.
     </p>
 
-    <h2>Styles Instagram won’t filter out</h2>
+    <h2>The shape of a good bio</h2>
     <p>
-      Instagram cleans text when you save a bio and strips characters it reads as
-      corrupted. The safest styles for a bio are the ones tagged “IG safe”:
-      mathematical cursive, bold, italic, gothic (fraktur), double-struck,
-      fullwidth and small caps. Styles dense with combining marks — glitch, dense
-      strikethrough, heavy zalgo — are the ones most likely to be removed and can
-      leave your bio blank. All 10 ready-made examples above use safe styles and
-      stay under 150 characters.
+      Most strong bios do one job: tell a stranger who you are in the time it takes
+      to glance at a profile. That usually means three pieces of information — a
+      name, a role or location, and an optional pointer to the link field — arranged
+      in two or three lines. Anything beyond that competes with itself.
+    </p>
+    <p>
+      Because each line break costs a character, the shape you choose has a real
+      budget consequence. A single-line bio writes everything in one run and uses
+      no characters for breaks, but it reads as a wall. A two-line bio spends one
+      character to create a clear hierarchy. A three-line bio spends two and can
+      separate name, role and call to action. Past three lines, the bio starts to
+      feel like a paragraph, and most of it will be cut off in some profile views
+      anyway.
     </p>
 
-    <h2>Shape your bio with line breaks</h2>
+    <h2>Walkthrough of the ten layouts above</h2>
     <p>
-      A single long line is hard to scan; two or three short lines give a bio shape
-      and rhythm. Because each line break counts as a character, a multi-line bio
-      has fewer characters available for words than a single-line one. A common,
-      clean pattern is one line for your name in a styled font, a second line for
-      your role or location, and an optional third for a single call-to-action that
-      points to the link field below the bio.
+      The examples are deliberately different from each other rather than ten
+      variations of one idea, because the right layout depends on what you do.
+    </p>
+    <ul>
+      <li><strong>Single-line minimal</strong> — a name in cursive plus a role, separated by a small symbol. The safest default when you have nothing else to say.</li>
+      <li><strong>Two-line split</strong> — name on top, city or country below. Works well for people whose location is part of their identity.</li>
+      <li><strong>Symbol frame</strong> — the same two lines wrapped in a decorative bracket. Adds personality without spending many characters.</li>
+      <li><strong>Small caps</strong> — quiet, professional, and the most legible option at small sizes. Strong for consultants and anyone whose bio is partly a résumé.</li>
+      <li><strong>Gothic</strong> — high contrast and memorable, but only readable at short lengths. Best for a single name.</li>
+      <li><strong>Bold with call to action</strong> — emphasis on the role and an arrow pointing at the link field. Use when the link is the point.</li>
+      <li><strong>Script plus emoji</strong> — warm and personal. One emoji is enough; the style already carries the decoration.</li>
+      <li><strong>Fullwidth plus brackets</strong> — wide, loud, and best for creative accounts that want to be noticed in a list of profiles.</li>
+      <li><strong>Tiny script</strong> — superscript letters fit more visual information into the same space, at the cost of legibility for some readers.</li>
+      <li><strong>Mixed small caps and plain</strong> — the most scannable of the set, because the eye gets a rest between styled and plain runs.</li>
+    </ul>
+
+    <h2>What to leave in plain text</h2>
+    <p>
+      The link field is a separate input and must stay a normal https address.
+      Styling it does not make it fancy; it makes it unclickable. Style the words
+      that describe the link and leave the URL alone. Hashtags belong in captions
+      rather than bios, but if one appears in a bio it should also stay plain so it
+      remains tappable. Mentions of other accounts follow the same rule: an @ handle
+      with styled characters stops resolving to an account.
+    </p>
+    <p>
+      Names of cities, brands and job titles are worth keeping plain for a different
+      reason: they are the words people search for when they look you up, and search
+      does not fold styled characters back into their ASCII equivalents. A bio that
+      says 𝒩𝑒𝓌 𝒴𝑜𝓇𝓀 is prettier than one that says New York, and also less findable.
     </p>
 
-    <h2>What to keep plain</h2>
+    <h2>Why some bios come back empty</h2>
     <p>
-      The link field must stay a normal https URL so it stays tappable — style the
-      descriptive words around it, not the link itself. Emoji work fine and count as
-      one character each, but one or two is usually enough; too many emoji can make
-      a bio feel cluttered. Hashtags do not belong in a bio for discovery, but if you
-      include one, keep it as plain text so it stays clickable.
+      Instagram cleans text when you save a profile. Sequences it reads as corrupted
+      — typically letters carrying several stacked combining marks — are removed,
+      sometimes taking the surrounding text with them. That is why a glitch-style
+      bio can save as an empty field while a cursive one saves fine. The ready-made
+      examples on this page avoid that failure mode entirely by using only stable,
+      single-code-point styles.
+    </p>
+    <p>
+      If a bio does get cleared, the fix is not to retype it slowly. Paste it again
+      with a safer style, then check the preview on a phone before saving, because
+      the mobile editor and the web editor clean text slightly differently.
     </p>
 
-    <h2>A quick styling workflow</h2>
+    <h2>Bio ideas by account type</h2>
     <p>
-      Type your bio in the box and keep an eye on the counter. Convert the name or
-      focal word, leave the rest plain, and copy a few safe variants. Paste one into
-      Instagram’s bio field and check it renders before saving — especially on
-      mobile, where text cleaning is strictest. For captions, switch to the
-      <a href="/instagram-caption-fonts/">Instagram caption fonts</a> page to style
-      the first three lines without breaking your hashtags.
+      A photographer, a consultant and a meme page need different bios even at the
+      same character count. The photographer usually wants a name, a genre and a
+      city, which fits two lines comfortably. Style the name, keep the genre plain,
+      and let the city sit bare — the mix of one decorated element and two plain
+      ones reads as intentional rather than busy.
+    </p>
+    <p>
+      A consultant or freelancer is usually better served by small caps than by
+      cursive. Small caps look deliberate at small sizes, survive every platform’s
+      text cleaning, and read as professional rather than decorative. Spend the
+      characters on credentials and a call to action instead of on ornament.
+    </p>
+    <p>
+      A creator account can afford more personality: a gothic name, a single emoji,
+      a short tagline and an arrow toward the link. The risk here is over-styling,
+      which makes a bio feel like a poster rather than a person. One loud element is
+      enough.
+    </p>
+    <p>
+      A business or shop account should treat the bio as a sign, not a decoration.
+      Plain text with one bold word — the category — outperforms a fully styled bio
+      every time, because the reader is trying to answer “what is this” in under a
+      second. Fancy fonts slow that answer down.
+    </p>
+
+    <h2>The link line and link-in-bio tools</h2>
+    <p>
+      Most profiles now point at a single aggregator URL rather than a bare website,
+      and the bio line above it does the selling. Keep that line to three or four
+      words in plain text — “recipes”, “book a call”, “new drop” — and let the styled
+      name above it carry the personality. Two decorated elements stacked above a
+      link is the single most common reason a bio reads as cluttered at thumbnail
+      size, where most people first see it.
+    </p>
+
+    <h2>Testing before you commit</h2>
+    <p>
+      Three quick checks catch almost every problem. First, read the bio at arm’s
+      length on a phone: if you cannot parse the name in under a second, the style
+      is too heavy. Second, count the lines — if the third line is only decoration,
+      delete it and give the characters back to the words. Third, tap the link and
+      the mention, if you have them, and confirm they still resolve.
+    </p>
+    <p>
+      For captions and story text, the
+      <a href="/instagram-caption-fonts/">instagram caption fonts</a> page covers
+      the three-line feed cut and how to place a styled hook. For the broader
+      question of which styles Instagram keeps across every field, see
+      <a href="/instagram-fonts/">instagram fonts</a>.
     </p>
   </article>
 

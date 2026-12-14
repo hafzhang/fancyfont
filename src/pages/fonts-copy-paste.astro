@@ -3,91 +3,218 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import StickyInput from "../components/StickyInput.astro";
 import HeroSamples from "../components/HeroSamples.astro";
-import CategoryCards from "../components/CategoryCards.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import Faq from "../components/Faq.astro";
 import InternalLinks from "../components/InternalLinks.astro";
-import { PAGE_BY_SLUG } from "../lib/content.ts";
+import { PAGE_BY_SLUG, SUBSET_BY_PAGE } from "../lib/content.ts";
 const page = PAGE_BY_SLUG["fonts-copy-paste"];
+const styles = SUBSET_BY_PAGE["fonts-copy-paste"];
 ---
 <Base page={page}>
   <Breadcrumb items={page.breadcrumb} />
   <header class="hero">
     <h1>{page.h1}</h1>
     <p class="lede">
-      Copy and paste 110 font styles anywhere. How clipboard permissions, iOS
-      long-press, Android keyboards and per-app character limits actually behave —
-      so your styled text lands intact.
+      Copying styled text is one click — pasting it intact is where things go
+      wrong. These 36 styles are the ones that survive the trip between iOS,
+      Android, Windows and macOS, and here is exactly what each platform does.
     </p>
     <HeroSamples />
   </header>
 
   <StickyInput enableCounter={page.enableCounter} max={150} />
-  <StyleGrid />
-  <CategoryCards />
+  <StyleGrid variant="subset" styleIds={styles} label="Cross-platform safe styles" sub="36 styles that paste anywhere" />
 
   <hr class="sep" />
 
   <article class="prose">
-    <h2>The one-click copy flow</h2>
+    <h2>The one-click copy, and the three-tier fallback</h2>
     <p>
-      Type your text at the top, find the style you want, and click the Copy button
-      on its card. The button reads “Copied!” for a couple of seconds to confirm,
-      then switch to Instagram, Discord or any app and paste. That is the whole
-      flow — no sign-up, no account and no limit on how many times you copy.
+      Click Copy on a card and the page first asks the Clipboard API to write the
+      string. That call only succeeds in a secure context — https, or localhost
+      during development — and only in browsers that implement it. When it fails,
+      the page creates a hidden textarea, selects its contents and runs the legacy
+      copy command. When that also fails, the styled text stays selected on screen
+      so you can finish the job manually.
+    </p>
+    <p>
+      The button tells you which route it took. A “Copied!” flash means the write
+      succeeded and your clipboard now holds the styled characters. A “Press Ctrl+C”
+      prompt means the styled text is selected and waiting for you to copy it
+      yourself. Neither outcome changes what is on screen, so you never lose the
+      output.
     </p>
 
-    <h2>When the pasted text looks different</h2>
+    <table>
+      <thead>
+        <tr><th>Environment</th><th>Copy route</th><th>Paste route</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Desktop Chrome / Edge / Firefox</td><td>Clipboard API</td><td>Ctrl+V, or Ctrl+Shift+V for plain text</td></tr>
+        <tr><td>Desktop Safari</td><td>Clipboard API</td><td>Cmd+V, or Cmd+Option+Shift+V for plain text</td></tr>
+        <tr><td>iPhone / iPad Safari</td><td>Clipboard API or selection</td><td>Long-press → Paste</td></tr>
+        <tr><td>Android Chrome</td><td>Clipboard API</td><td>Long-press → Paste</td></tr>
+        <tr><td>In-app browsers</td><td>Usually selection fallback</td><td>Long-press → Paste, may strip styling</td></tr>
+        <tr><td>Plain http page</td><td>Legacy command</td><td>Works, but API path is blocked</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Why the pasted text sometimes loses its style</h2>
     <p>
-      The clipboard can carry both plain text and a rich-text version of what you
-      copied. Some apps paste the rich version — with the original font or
-      formatting — instead of the plain Unicode characters, so the styling appears
-      to change when it lands. If that happens, use the app’s “paste without
-      formatting” option (often long-press then “Paste as plain text,” or
-      Ctrl+Shift+V on desktop) and the styled characters will come through
-      correctly.
+      The clipboard can hold more than one representation of the same content:
+      plain text and rich text. When you copy from a web page, the browser may put
+      both flavours on the clipboard. An app that prefers rich text pastes the HTML
+      version, which carries the site’s original typography instead of your styled
+      Unicode characters. The text looks like it reverted because, in a sense, it
+      did — you pasted formatting rather than characters.
+    </p>
+    <p>
+      The fix is “paste without formatting”, available everywhere with a different
+      shortcut: Ctrl+Shift+V on Windows and Linux, Cmd+Option+Shift+V on macOS, or a
+      long-press menu on mobile. Pasting into a plain text field first and copying
+      from there is the reliable fallback when the shortcut is unavailable.
     </p>
 
-    <h2>Copying on iPhone and Android</h2>
+    <h2>iOS: long-press is the real copy button</h2>
     <p>
-      On mobile, tap the Copy button to write the text to your clipboard, then
-      long-press in the target field and choose Paste. If the button is blocked —
-      which can happen in older browsers or over a non-secure connection — the tool
-      keeps the output text selected, so you can long-press the selection and use
-      the iOS or Android copy menu that appears above it. Everything you type is
-      counted in Unicode code points, so an emoji counts as one character just like
-      a letter.
+      On iOS, the Copy button writes to the system clipboard and the long-press
+      Paste action inserts it. If the button is blocked — which happens in some
+      in-app browsers — the styled text remains selected, and the selection itself
+      offers a Copy action in the menu that appears above it. That is the same
+      gesture you would use to copy any text on the page, and it works without any
+      script at all.
+    </p>
+    <p>
+      One iOS quirk worth knowing: the system keyboard’s autocorrect can rewrite
+      text you paste into a field that expects natural language. If a styled word
+      gets “corrected” after pasting, wait a moment before dismissing the keyboard,
+      or paste into a field with autocorrect disabled.
     </p>
 
-    <h2>Keyboards, autocorrect and paste</h2>
+    <h2>Android keyboards and input methods</h2>
     <p>
-      The tool listens to the input event, not individual keystrokes, so text
-      entered through any Android keyboard — Gboard, Samsung Keyboard, SwiftKey —
-      converts the same way. Autocorrect and gesture typing keep working because we
-      do not intercept or rewrite what you type. When pasting back into an app,
-      remember that some fields strip styling on save; the compatibility tag on
-      each card tells you which styles are most likely to survive.
+      The tool listens to input events rather than keystrokes, so Gboard, Samsung
+      Keyboard, SwiftKey and third-party keyboards all behave identically. Nothing
+      intercepts what you type, which means autocorrect, gesture typing and voice
+      input keep working normally. Pasting is a long-press action, and some
+      launchers add a dedicated paste button in the clipboard bar.
+    </p>
+    <p>
+      If a keyboard replaces pasted characters with suggestions, the cause is the
+      field’s input type rather than the clipboard. Pasting into a note first and
+      copying again usually clears it.
     </p>
 
-    <h2>Apps that reject the characters</h2>
+    <h2>Apps that accept styles, and apps that do not</h2>
     <p>
-      A few apps and form fields restrict input to basic ASCII — most commonly
-      usernames, handles and search boxes. In those fields fancy Unicode characters
-      are rejected or stripped, which is expected and not a bug. These styles are
-      designed for display text: bios, nicknames, captions and statuses, where
-      non-ASCII is allowed. If a specific app will not accept a style, try a simpler
-      “IG safe” one; the <a href="/instagram-fonts/">Instagram fonts</a> and
-      <a href="/fonts-for-discord/">fonts for Discord</a> guides list the limits for
-      those platforms.
+      Acceptance is less about the style and more about the field. Free-form text
+      areas — bios, captions, messages, notes — accept styled characters readily.
+      Structured fields — usernames, handles, email addresses, search boxes, coupon
+      codes — are usually restricted to ASCII, and styling them is rejected or
+      stripped on submit. If a field refuses a paste, it is almost never a clipboard
+      problem.
+    </p>
+    <p>
+      A secondary factor is filtering. Some platforms clean text on save and remove
+      sequences it reads as malformed, which mostly affects styles built from
+      stacked combining marks rather than single code points. See
+      <a href="/instagram-fonts/">instagram fonts</a> for the platform that filters
+      most aggressively, and <a href="/fonts-for-discord/">fonts for discord</a> for
+      nickname-specific limits.
     </p>
 
-    <h2>Combining multiple styles</h2>
+    <h2>Combining styles in one post</h2>
     <p>
-      Each Copy button copies one style. To mix styles in one post, copy the first,
-      paste it where you need it, then come back and copy the second — combine them
-      in your target app. The Favorites and Recent bar at the top keeps the styles
-      you use most one click away, so switching between a few looks for a caption or
-      bio is fast.
+      Each Copy button copies one style, so combining two looks means copying one,
+      pasting it where you need it, then copying the second. There is no batch copy
+      because the point of combining is usually to place different styles in
+      different positions, which only you can decide. The favorites and recent lists
+      exist to make that round trip fast: star the two styles you alternate between
+      and they stay one click away for the rest of the session.
+    </p>
+    <p>
+      If you are preparing a batch of posts, copy each styled fragment into a plain
+      text note first, labelled by style, and assemble from there. It avoids the
+      clipboard being silently overwritten between apps.
+    </p>
+
+    <h2>Clipboard managers and your privacy</h2>
+    <p>
+      Everything you copy passes through the operating system clipboard, which on
+      most platforms is shared between apps. A clipboard manager — often bundled
+      with a keyboard app, a launcher or a productivity tool — can read that content
+      and keep a history of it. That is true of any text you copy anywhere, not just
+      from this page, but it is worth knowing when you copy something personal.
+    </p>
+    <p>
+      The site itself never reads your clipboard. Writing to it is one-way: the page
+      puts styled text in and nothing takes text out. If you would rather avoid the
+      clipboard entirely, select the output text with your cursor and use the
+      browser’s copy command, or on mobile long-press the selection and choose Copy
+      from the menu.
+    </p>
+    <p>
+      On shared machines, clear the clipboard after pasting. Some desktop
+      environments keep clipboard history across reboots, so a styled bio copied on a
+      library computer can persist longer than expected.
+    </p>
+
+    <h2>Preparing a batch of styled text</h2>
+    <p>
+      If you are assembling several posts at once, the clipboard becomes a
+      bottleneck: each copy overwrites the previous one. The reliable pattern is to
+      open a plain text note, copy one styled fragment, paste it into the note with a
+      short label such as “hook — cursive”, then repeat. Plain text notes do not
+      reformat Unicode characters, so what you paste is what you will later copy out.
+    </p>
+    <p>
+      Avoid using a word processor for this step. Rich text editors may store the
+      styled characters as formatting or normalise them on save, and the second copy
+      can arrive as a different thing entirely. If you only have a rich editor
+      available, paste into it with the plain-text shortcut and confirm the styling
+      survived before you rely on it.
+    </p>
+    <p>
+      When you are ready to publish, copy from the plain note rather than from the
+      original card. That way every fragment you post has taken the same path, so the
+      one that behaves differently is easy to spot.
+    </p>
+
+    <h2>Why some apps strip styling on save</h2>
+    <p>
+      Pasting is only half the journey. Many apps clean text when you submit a form,
+      and some clean it when the field loses focus. The cleaning is usually a
+      normalisation step: the app canonicalises code points, drops characters it
+      cannot display in its own font stack, and strips sequences it treats as
+      malformed. A style made of single, well-supported code points usually survives;
+      one built from stacked marks often does not.
+    </p>
+    <p>
+      The symptom is distinctive. The text appears correctly the moment you paste,
+      then reverts to plain letters or truncates after you tap save or move to another
+      field. That is not a clipboard failure — the clipboard delivered the characters
+      successfully. It is the destination choosing to replace them.
+    </p>
+    <p>
+      The countermeasure is to prefer stable families for any field that saves
+      remotely, and to check the saved result rather than the pasted result. If the
+      field reverts, switching to bold, cursive, double-struck or small caps will
+      usually solve it in one attempt.
+    </p>
+
+    <h2>When nothing works</h2>
+    <p>
+      If a paste produces nothing at all, check three things in order: that the
+      target field is a free-form text area, that the page you copied from is still
+      open in the same tab or has not been reloaded, and that a clipboard manager
+      is not intercepting writes. The last one is more common than expected,
+      especially on Android where several keyboard apps bundle one.
+    </p>
+    <p>
+      For the full list of styles across every family, start at the
+      <a href="/fancy-font/">fancy font</a> page; for the technical explanation of
+      why no font is involved, see
+      <a href="/fancy-font-generator/">fancy font generator</a>.
     </p>
   </article>
 

@@ -1,6 +1,7 @@
 // Single source of truth for page metadata, FAQs and the internal-link matrix.
 // Titles / descriptions / H1s are copied verbatim from PRD §8.2 — do not reword.
 import type { CategoryId } from "./registry.ts";
+import { STYLES } from "./registry.ts";
 
 export type SchemaType =
   | "WebApplication"
@@ -31,8 +32,14 @@ export interface PageSpec {
   isSupport?: boolean;
 }
 
-export const SITE = "https://fancyfont.io";
+// Canonical origin. Override at build time with SITE_URL once the custom domain is
+// bound (e.g. SITE_URL=https://fancyfont.io npm run build) — never ship a canonical
+// that points at a domain you do not own.
+export const SITE = process.env.SITE_URL || "https://fancyfont.io";
 export const SITE_NAME = "FancyFont";
+// Update manually only when page content actually changes — a lastmod that moves on
+// every build is ignored by crawlers.
+export const SITEMAP_LASTMOD = "2026-12-14";
 
 // All 8 tool pages share the same 12 safe defaults (PRD §6.2).
 const DEFAULTS = [
@@ -40,6 +47,51 @@ const DEFAULTS = [
   "double-struck", "small-caps", "superscript", "upside-down",
   "deco-sparkle", "deco-bracket", "fullwidth",
 ];
+
+// Inner pages show only a relevance-filtered subset (36 cards) instead of all 110,
+// so each page can carry its own content. Safe styles are preferred within a quota.
+function pickByCategory(quota: Partial<Record<CategoryId, number>>): string[] {
+  const out: string[] = [];
+  for (const [cat, n] of Object.entries(quota)) {
+    const pool = STYLES
+      .filter((s) => s.category === (cat as CategoryId))
+      .sort((a, b) => (a.ig === "safe" ? 0 : 1) - (b.ig === "safe" ? 0 : 1));
+    out.push(...pool.slice(0, n).map((s) => s.id));
+  }
+  return out;
+}
+
+export const SUBSET_BY_PAGE: Record<string, string[]> = {
+  "instagram-fonts": pickByCategory({
+    cursive: 6, bold: 5, bubble: 5, "small-caps": 4, fullwidth: 4,
+    italic: 3, gothic: 3, "double-struck": 3, square: 3,
+  }),
+  "instagram-bio-fonts": pickByCategory({
+    cursive: 7, "small-caps": 5, bold: 4, bubble: 4, fullwidth: 4,
+    gothic: 3, "double-struck": 3, italic: 3, square: 3,
+  }),
+  "instagram-caption-fonts": pickByCategory({
+    bold: 6, cursive: 6, italic: 4, "double-struck": 4, "small-caps": 4,
+    gothic: 3, fullwidth: 3, bubble: 3, square: 3,
+  }),
+  "fonts-for-discord": pickByCategory({
+    bold: 6, cursive: 5, "double-struck": 5, "small-caps": 5,
+    italic: 3, gothic: 3, bubble: 3, square: 3, fullwidth: 3,
+  }),
+  "fancy-font": pickByCategory({
+    cursive: 5, bold: 5, italic: 4, gothic: 4, bubble: 4,
+    square: 3, "double-struck": 3, "small-caps": 3, fullwidth: 3, "upside-down": 2,
+  }),
+  "fancy-font-generator": pickByCategory({
+    cursive: 4, bold: 4, italic: 3, gothic: 3, bubble: 3, square: 3,
+    "double-struck": 3, "small-caps": 3, script: 3, "upside-down": 2,
+    fullwidth: 3, glitch: 2,
+  }),
+  "fonts-copy-paste": pickByCategory({
+    bold: 5, "small-caps": 5, "double-struck": 5, cursive: 4, italic: 4,
+    fullwidth: 4, bubble: 3, square: 3, gothic: 3,
+  }),
+};
 
 const BC_HOME = [{ name: "Home", path: "/" }];
 
@@ -125,7 +177,7 @@ export const PAGES: PageSpec[] = [
   {
     slug: "index", path: "/", keyword: "font changer",
     title: "Font Changer — 100+ Fancy Text Styles to Copy & Paste",
-    description: "Type any text and get 100+ fancy fonts to copy and paste into your Instagram bio or caption. Free, instant, no sign-up — works right in your browser.",
+    description: "Font changer for Instagram, Discord and anywhere text goes. Type once and copy 100+ fancy fonts in one click — free, no sign-up, no install.",
     h1: "Font Changer",
     breadcrumb: BC_HOME,
     schemas: ["WebApplication", "FAQPage", "HowTo", "BreadcrumbList", "WebSite", "Organization"],
@@ -254,7 +306,7 @@ export const PAGES: PageSpec[] = [
   {
     slug: "about", path: "/about/", keyword: "about",
     title: "About FancyFont",
-    description: "FancyFont is a free, fast and private browser tool that converts text into 110 copy-and-paste Unicode font styles. Learn who runs it and how to get in touch.",
+    description: "FancyFont is a free, private browser tool that turns text into 110 copy-and-paste Unicode font styles. Learn who runs it and how to get in touch.",
     h1: "About FancyFont",
     breadcrumb: [...BC_HOME, { name: "About", path: "/about/" }],
     schemas: ["BreadcrumbList", "Organization"],

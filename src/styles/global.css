@@ -144,6 +144,7 @@ img, svg { max-width: 100%; display: block; }
 .fav-btn[aria-pressed="true"] { color: #f59e0b; }
 
 .card-note { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.tool-note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
 
 /* ---------- Expand / all-styles ---------- */
 .expand-toggle {

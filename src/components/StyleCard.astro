@@ -6,10 +6,9 @@ const igLabel =
   : style.ig === "risky" ? "IG may filter"
   : "Not for usernames";
 ---
-<div class="style-card" data-style-id={style.id}>
+<div class="style-card" data-style-id={style.id} title={style.charsNote || undefined}>
   <div class="style-main">
     <div class="style-preview" data-style-preview>{text}</div>
-    {style.charsNote ? <span class="card-note">{style.charsNote}</span> : null}
   </div>
   <div class="style-meta">
     <div class="style-name">{style.name}</div>

@@ -3,84 +3,205 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import StickyInput from "../components/StickyInput.astro";
 import HeroSamples from "../components/HeroSamples.astro";
-import CategoryCards from "../components/CategoryCards.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import Faq from "../components/Faq.astro";
 import InternalLinks from "../components/InternalLinks.astro";
-import { PAGE_BY_SLUG } from "../lib/content.ts";
+import { PAGE_BY_SLUG, SUBSET_BY_PAGE } from "../lib/content.ts";
 const page = PAGE_BY_SLUG["instagram-fonts"];
+const styles = SUBSET_BY_PAGE["instagram-fonts"];
 ---
 <Base page={page}>
   <Breadcrumb items={page.breadcrumb} />
   <header class="hero">
     <h1>{page.h1}</h1>
     <p class="lede">
-      Which fancy fonts actually survive Instagram? Copy 110 styles for your bio,
-      captions, stories and comments — and see at a glance which ones Instagram is
-      most likely to keep and which it filters out.
+      Which fancy fonts actually survive Instagram? These 36 styles are the ones
+      people use most for bios, captions, stories and comments — and every one is
+      tagged so you know whether Instagram is likely to keep it or quietly filter
+      it out when you save.
     </p>
     <HeroSamples />
   </header>
 
   <StickyInput enableCounter={page.enableCounter} max={150} />
-  <StyleGrid />
-  <CategoryCards />
+  <StyleGrid variant="subset" styleIds={styles} label="Instagram-ready styles" sub="36 styles that paste cleanly" />
 
   <hr class="sep" />
 
   <article class="prose">
-    <h2>Which styles Instagram keeps</h2>
+    <h2>Where each field behaves differently</h2>
     <p>
-      Instagram accepts Unicode text in display fields, but it cleans text on save
-      and removes characters that look malformed. The most reliable styles come
-      from stable Unicode blocks: mathematical cursive (script), bold, italic,
-      fraktur (gothic), double-struck, fullwidth and small capitals. These display
-      consistently in bios, captions, comments and stories, and they are the styles
-      tagged “IG safe” on every card.
-    </p>
-    <p>
-      Styles that stack many combining marks — glitch text, dense strikethrough,
-      heavy zalgo and heavy underline — are the ones most likely to disappear. When
-      Instagram’s text engine reads them as corruption, the whole styled block can
-      be stripped, leaving your field blank. If a style vanishes after you save,
-      reopen it and swap to a safe tagged alternative.
+      Instagram is not one text field. A bio, a caption, a comment and a story
+      all accept Unicode differently, enforce different length limits, and clean
+      your text at different moments. Before you style anything, it helps to know
+      which field you are writing for, because the same style can be perfectly
+      stable in a caption and get stripped from a bio.
     </p>
 
-    <h2>Where you can use fancy fonts on Instagram</h2>
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Limit</th><th>Style stability</th><th>Best use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Bio</td><td>150 characters</td><td>High for safe styles; filtered if combining-heavy</td><td>Name and role, one styled focal word</td></tr>
+        <tr><td>Caption</td><td>2,200 characters, 3 lines visible</td><td>High; the opening lines render first</td><td>Styled hook above the “more” cut</td></tr>
+        <tr><td>Comment</td><td>2,200 characters</td><td>High, but long runs look spammy</td><td>Short styled replies</td></tr>
+        <tr><td>Story / Reel text</td><td>Freeform on canvas</td><td>Medium — the editor wraps long text</td><td>A few words, large on screen</td></tr>
+        <tr><td>Username / handle</td><td>30 characters</td><td>None — ASCII only</td><td>Keep plain, always</td></tr>
+        <tr><td>Hashtag</td><td>Varies</td><td>None — breaks the link</td><td>Keep plain, lowercase</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Bios: the 150-character field</h2>
+    <p>
+      A bio is the most competitive 150 characters you will write on Instagram.
+      The limit is counted in Unicode code points, which means an emoji costs one
+      character even though it is stored as several bytes, and a line break costs
+      one character too. That last detail surprises people: every time you press
+      return, you spend a character that cannot carry a letter.
+    </p>
+    <p>
+      The practical consequence is that a three-line bio has roughly six fewer
+      characters of usable text than a single-line one. Plan the shape first — name
+      on line one, role or city on line two, an optional call to action on line
+      three — then style only the name. Leaving the role and the call to action in
+      plain text keeps the whole block scannable and protects you if one of the
+      styled glyphs renders differently on a viewer’s device. If you want
+      ready-made layouts with the counter included, the
+      <a href="/instagram-bio-fonts/">instagram bio fonts</a> page has ten of them.
+    </p>
+
+    <h2>Captions: only three lines are free</h2>
+    <p>
+      A caption accepts up to 2,200 characters, but the feed shows only the first
+      three lines before collapsing everything behind “more”. Those three lines are
+      your entire sales pitch in the feed. Put the styled phrase there and treat
+      everything after the cut as body copy that people read only if the hook
+      earned the tap.
+    </p>
+    <p>
+      The safest caption structure is a styled hook on line one, a plain supporting
+      line on line two, and a lead-in on line three that invites the tap. Styling a
+      single short phrase rather than a whole sentence keeps the hook legible at
+      feed size, where captions are rendered smaller than they appear in the
+      composer. If you need more detail, the
+      <a href="/instagram-caption-fonts/">instagram caption fonts</a> page covers
+      hook writing, line breaks and hashtag placement in depth.
+    </p>
+
+    <h2>Comments and stories</h2>
+    <p>
+      Comments are the loosest field. They accept the full character set, and
+      because they are short, a styled word or two reads as playful rather than
+      noisy. The risk here is social, not technical: a comment that is entirely
+      stylized looks like spam to other readers and to Instagram’s own engagement
+      signals. Style the greeting, leave the substance plain.
+    </p>
+    <p>
+      Stories and Reels text works differently again, because the text sits on a
+      canvas rather than in a feed list. A style that looks elegant at caption size
+      can look heavy at story size, and the editor will wrap long styled lines in
+      awkward places. Keep story text to a few words, and prefer bold or cursive
+      over wide styles such as fullwidth and squared, which eat horizontal space
+      fast.
+    </p>
+
+    <h2>What never works, no matter the style</h2>
+    <p>
+      Usernames and handles are restricted to basic Latin letters, digits,
+      underscores and periods. A fancy character in the handle field is rejected at
+      signup or silently removed on edit, so no amount of testing will make it
+      stick. Hashtags behave the same way for a different reason: the hashtag parser
+      only recognises ASCII, so a styled tag stops being a link and drops out of
+      search and discovery. Keep both fields plain and style the words around them
+      instead.
+    </p>
+
+    <h2>Why a style disappears when you save</h2>
+    <p>
+      Instagram sanitises text on write. Characters it cannot map cleanly — usually
+      sequences where many combining marks stack onto a single base letter — get
+      read as malformed and dropped. That is why glitch text, dense strikethrough
+      and heavy zalgo are the styles that vanish, while mathematical bold, cursive,
+      fraktur, double-struck and small caps almost always survive: they are single
+      code points from well-supported blocks, not stacks of marks.
+    </p>
+    <p>
+      The practical rule is simple. If a style uses one code point per letter, it is
+      stable. If it appends marks to letters, it is fragile. Every card above shows
+      its compatibility tag for exactly this reason, and the safe ones are the ones
+      built from single code points. When a field comes back empty after saving, do
+      not retype it — swap to a safe style and paste again.
+    </p>
+
+    <h2>How it looks on different phones</h2>
+    <p>
+      Instagram does not ship fonts. It renders whatever the operating system
+      provides, which means the same coded character can look subtly different on an
+      iPhone, a Samsung device and a stock Android phone. Mathematical alphanumerics
+      and fullwidth forms are covered by every modern system font, so they render
+      consistently. Newer or rarer glyphs can fall back to a generic shape or a
+      missing-character box on older devices.
+    </p>
+    <p>
+      Before publishing something important, check it on the device your audience
+      uses most. If you cannot, prefer the safest option: bold, cursive, double-struck
+      and small caps have the widest coverage and the least variation between
+      platforms.
+    </p>
+
+    <h2>Readability rules that keep it classy</h2>
     <ul>
-      <li><strong>Bio</strong> — the classic spot. The 150-character limit counts Unicode code points, so one emoji counts as one. A live counter is available on the <a href="/instagram-bio-fonts/">Instagram bio fonts</a> page, along with 10 ready-made layouts.</li>
-      <li><strong>Captions</strong> — up to 2,200 characters, but only the first three lines show in the feed. Put your styled hook there and keep hashtags as plain text. The <a href="/instagram-caption-fonts/">Instagram caption fonts</a> guide has the details.</li>
-      <li><strong>Comments</strong> — short styled replies stand out without taking over the thread.</li>
-      <li><strong>Stories and Reels text</strong> — works, but keep it short; long fancy text can wrap awkwardly in the story editor.</li>
+      <li>Style one element per block — a name, a hook, a single word. Not all of them.</li>
+      <li>Never style a full sentence. Cursive and gothic slow reading down over distance.</li>
+      <li>Match weight to length: bold and gothic suit three or four words, cursive suits six to ten.</li>
+      <li>Keep punctuation outside the styled run so spacing stays predictable.</li>
+      <li>Use emoji sparingly — one is decoration, five is a warning sign.</li>
     </ul>
 
-    <h2>What does not work</h2>
+    <h2>Formatting a profile that stays findable</h2>
     <p>
-      Your Instagram username (handle) is restricted to basic letters, numbers,
-      underscores and periods, so fancy characters are rejected at signup or removed
-      silently. Hashtags must stay plain ASCII — styling them breaks the link and
-      removes them from search. Convert the words around your hashtags instead, and
-      leave the tags themselves untouched.
+      Styling changes how text looks but not how it is indexed. A name written in
+      cursive is a different string from the same name in plain letters, so search
+      will not match one to the other. The practical consequence is that anything
+      you want people to find by typing — your name, your city, your niche — should
+      stay in plain characters somewhere in the profile, ideally in the bio line
+      that reads as descriptive text rather than as decoration.
+    </p>
+    <p>
+      The same logic applies to alt text and captions. If a post is discoverable
+      through its caption keywords, keep the keywords plain and style only the hook.
+      A caption where every word is styled loses both readability and search
+      matching, because the platform indexes the styled code points, not their
+      intended meaning.
     </p>
 
-    <h2>iOS, Android and rendering differences</h2>
-    <p>
-      Instagram itself does not ship fonts; it uses the system font on each device,
-      which is set by the manufacturer. A style can look slightly heavier on a
-      Samsung phone than on an iPhone, and very new Unicode characters may show as
-      boxes on older devices. Preview on the device your audience uses most before
-      publishing, and prefer a widely supported “IG safe” style for important text.
-    </p>
+    <h2>Common mistakes worth avoiding</h2>
+    <ul>
+      <li>Styling a hashtag, which silently removes it from discovery.</li>
+      <li>Styling a mention, which breaks the link to the account.</li>
+      <li>Styling a full sentence, which turns reading into decoding.</li>
+      <li>Using two decorative styles in one block, which cancels both out.</li>
+      <li>Testing only in the composer, where text renders larger than in the feed.</li>
+      <li>Assuming a style that works on your phone works on an older one.</li>
+    </ul>
 
-    <h2>A fast workflow for styling</h2>
+    <h2>A five-minute workflow</h2>
     <p>
-      Type your text once at the top, then copy a few safe variants. Paste one into
-      your draft and check it renders before committing — especially on mobile,
-      where Instagram’s text cleaning is strictest. Save the styles you use to
-      Favorites so they are one click away next time, and use the Recent list to
-      jump straight back to what you copied last. For longer captions, see the
-      <a href="/fancy-font-generator/">fancy font generator</a> guide on how the
-      conversion works and how the clipboard fallback behaves when copy is blocked.
+      Type the exact text you plan to publish in the box above. Watch the previews
+      update and shortlist two or three safe styles rather than ten. Copy your
+      favourite into a draft post and read it at feed size before you commit, since
+      a style that looks right in the composer can look cramped in the timeline.
+      Star the ones you keep coming back to so they stay at the top of your
+      favorites, and use the recent list to jump straight back to whatever you
+      copied last.
+    </p>
+    <p>
+      If you are styling across several platforms, the
+      <a href="/fonts-for-discord/">fonts for discord</a> guide covers the nickname
+      limits and the desktop-versus-mobile rendering gap, and
+      <a href="/fonts-copy-paste/">fonts copy paste</a> explains what to do when an
+      app pastes rich text instead of the styled characters.
     </p>
   </article>
 

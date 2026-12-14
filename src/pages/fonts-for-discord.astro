@@ -3,79 +3,218 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import StickyInput from "../components/StickyInput.astro";
 import HeroSamples from "../components/HeroSamples.astro";
-import CategoryCards from "../components/CategoryCards.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import Faq from "../components/Faq.astro";
 import InternalLinks from "../components/InternalLinks.astro";
-import { PAGE_BY_SLUG } from "../lib/content.ts";
+import { PAGE_BY_SLUG, SUBSET_BY_PAGE } from "../lib/content.ts";
 const page = PAGE_BY_SLUG["fonts-for-discord"];
+const styles = SUBSET_BY_PAGE["fonts-for-discord"];
 ---
 <Base page={page}>
   <Breadcrumb items={page.breadcrumb} />
   <header class="hero">
     <h1>{page.h1}</h1>
     <p class="lede">
-      Fancy fonts for Discord nicknames, channels and messages. Copy any style in
-      one click — plus the character limits, mobile display quirks and the styles
-      that hold up best across desktop and mobile.
+      Discord renders Unicode well on desktop and less predictably on mobile, and
+      every name field has its own length limit. These 36 styles are the ones that
+      survive both — plus the exact limits to stay inside.
     </p>
     <HeroSamples />
   </header>
 
   <StickyInput enableCounter={page.enableCounter} max={150} />
-  <StyleGrid />
-  <CategoryCards />
+  <StyleGrid variant="subset" styleIds={styles} label="Discord nickname styles" sub="36 styles that survive mobile" />
 
   <hr class="sep" />
 
   <article class="prose">
-    <h2>Where fancy fonts work in Discord</h2>
+    <h2>Every name field has a different limit</h2>
     <p>
-      Discord accepts Unicode characters in display nicknames, so cursive, bold,
-      gothic, bubble and double-struck styles all show up in the member list and in
-      chat. Server and channel names accept them too, though with shorter limits.
-      Your account username follows Discord’s own rules and usually does not accept
-      the full range of fancy characters, so these styles are best used for the
-      per-server nickname you can change from the member list.
+      Discord is not one text field either. Your account username, your per-server
+      nickname, the server name, channel names, role names and message content all
+      accept text differently and truncate at different points. Styling is safe in
+      all of them to some degree, but a style that fits in a nickname can be cut in
+      half in a channel name, and a name that looks perfect on a desktop client can
+      collapse on a phone.
     </p>
 
-    <h2>The limits you need to know</h2>
-    <ul>
-      <li><strong>Server nickname</strong> — tested on a fresh server: desktop accepts up to 32 characters for a display nickname, while the mobile member list visibly truncates anything past roughly 22 characters. Last verified 2026-12-11. If you use a nickname near the limit, check it on a phone before settling.</li>
-      <li><strong>Channel and category names</strong> — shorter than nicknames; long styled names wrap and truncate in the sidebar, especially on mobile.</li>
-      <li><strong>Messages</strong> — no practical length issue for a styled line or two, but very long runs of combining marks can break alignment in chat.</li>
-    </ul>
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Practical limit</th><th>Styled text?</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Server nickname</td><td>32 chars on desktop; ~22 before mobile truncation</td><td>Yes</td><td>Last verified 2026-12-11 on a fresh server</td></tr>
+        <tr><td>Account username</td><td>32 chars, restricted charset</td><td>No</td><td>Keep plain; fancy characters are rejected</td></tr>
+        <tr><td>Server name</td><td>100 chars, shown ~20</td><td>Yes</td><td>Truncates hard in the mobile sidebar</td></tr>
+        <tr><td>Channel name</td><td>100 chars, shown ~15</td><td>Yes</td><td>Lowercase only for ordinary channels</td></tr>
+        <tr><td>Role name</td><td>100 chars</td><td>Yes</td><td>Renders in the member list next to names</td></tr>
+        <tr><td>Message</td><td>2,000 chars</td><td>Yes</td><td>Markdown and Unicode both apply</td></tr>
+      </tbody>
+    </table>
 
-    <h2>Desktop versus mobile rendering</h2>
+    <h2>The desktop-versus-mobile gap</h2>
     <p>
-      This is the biggest thing to check. The Discord desktop app renders a wider
-      range of Unicode glyphs than the mobile apps, so a nickname that looks crisp
-      on desktop can appear as boxes, question marks or plain fallback letters on a
-      phone. The same applies to the voice-channel panel, which uses smaller text
-      and a tighter layout. Preview on mobile before committing, and prefer “IG
-      safe” tagged styles — they are built from stable Unicode ranges and display
-      consistently everywhere.
+      This is the single most useful thing to know before you style a nickname. The
+      Discord desktop app ships an Electron build with broad Unicode coverage. The
+      mobile apps rely on the operating system font, which varies by manufacturer
+      and version. A nickname that renders beautifully on desktop can appear as
+      boxes, question marks or plain fallback letters on a phone — and the member
+      list is where most people first see your name.
+    </p>
+    <p>
+      The gap is widest for newer or rarer code points and for characters that
+      require specific font coverage, such as squared Latin letters or enclosed
+      symbols. Mathematical alphanumerics, fullwidth forms and small capitals are
+      the safest families because they are present in essentially every modern
+      system font. If you cannot test on a phone, choose from those families and
+      avoid anything exotic.
     </p>
 
-    <h2>Picking the right style</h2>
+    <h2>Nickname length, measured properly</h2>
     <p>
-      For nicknames, short names in bold, cursive or double-struck hold up best
-      across the server list, member list and voice panel. Avoid glitch and heavy
-      zalgo in nicknames: they can misalign in the member list and render as broken
-      characters on some devices, which makes your name hard to read or ping. Bubble
-      and circled styles are fun but wider, so they leave less room for letters
-      before the mobile truncation kicks in.
+      A server nickname is where most people want their styled name, and it is also
+      where truncation bites. On a fresh server, the desktop client accepted a
+      32-character display nickname while the mobile member list visibly cut
+      anything past roughly 22 characters. Those figures were checked on
+      2026-12-11, and Discord does change limits, so treat them as a working budget
+      rather than a guarantee.
+    </p>
+    <p>
+      The practical consequence is that you have around twenty visible characters
+      on mobile, and a wide style costs more of them than a narrow one. Fullwidth
+      letters occupy roughly twice the horizontal space of normal ones, so a
+      twelve-character fullwidth name fills the same width as a twenty-four
+      character bold name. If your name is long, use bold or small caps rather than
+      a wide family.
     </p>
 
-    <h2>Copy it over</h2>
+    <h2>Where the same style looks different inside Discord</h2>
     <p>
-      Type your nickname at the top, find a style, and click Copy. In Discord, open
-      User Settings → Profiles (or right-click your name in a server → Edit Server
-      Profile), paste into the nickname field, and save. If the Copy button does not
-      work on an older browser, the output stays selected so you can press Ctrl+C or
-      long-press to copy manually — the same fallback described in the
-      <a href="/fonts-copy-paste/">fonts copy paste</a> guide. Save your go-to
-      nickname styles to Favorites so they are ready for the next server you join.
+      Your name appears in three places at once: the member list on the right, the
+      message header above each of your messages, and the voice-channel participant
+      list. Each uses a different font size and a different amount of horizontal
+      room. A name that fits in the member list can wrap to two lines in a message
+      header, and can truncate again in the voice panel, which is the tightest of
+      the three.
+    </p>
+    <p>
+      Because of that, the voice panel is the honest test. If a nickname survives
+      there without wrapping, it will survive everywhere.
+    </p>
+
+    <h2>Messages: Unicode plus markdown</h2>
+    <p>
+      Messages are the most flexible surface, because Discord lets you combine
+      Unicode styling with its own markdown. You can wrap a styled phrase in
+      <code>**bold**</code> or <code>_italic_</code> and both layers apply. That
+      said, doubling up rarely improves the result: a bold cursive phrase is
+      usually just harder to read than either treatment alone.
+    </p>
+    <p>
+      Long messages are where combining-mark styles become a liability. Glitch text
+      and heavy zalgo stack marks above and below each letter, which increases line
+      height and can push adjacent lines into each other in the client’s fixed line
+      boxes. In a short nickname that is a novelty; in a paragraph it makes the
+      channel unreadable.
+    </p>
+
+    <h2>Roles, channels and server names</h2>
+    <p>
+      Role names appear next to member names in the list and are colour-coded, so a
+      styled role name can look genuinely designed — but remember that every member
+      sees it many times per session. Channel names truncate aggressively in the
+      sidebar, especially on mobile, so keep them to one short word.
+    </p>
+    <p>
+      Ordinary text channels only accept lowercase names in the default mode, and
+      many Unicode letters either have no lowercase form or convert unpredictably,
+      so channel names are the field where fancy styles most often misbehave. If a
+      channel name refuses to save, that restriction is usually why.
+    </p>
+
+    <h2>Styling messages instead of names</h2>
+    <p>
+      Message content is the one place where a fancy style is genuinely additive
+      rather than a permanent costume. A styled word can mark an announcement, a
+      giveaway heading or a section label inside a long post, and because messages
+      scroll away, the novelty does not tire the way a nickname does. The constraint
+      is length: a styled sentence turns into texture, so keep it to a heading or a
+      single emphasised phrase.
+    </p>
+    <p>
+      Messages also carry Discord’s own markdown, which means you have two styling
+      systems available at once. Combining them is legal and almost always a
+      mistake: a bold, italic, cursive heading is harder to read than plain bold,
+      and the effect reads as shouting. Choose one layer. If the content matters,
+      use markdown and leave Unicode out of it.
+    </p>
+    <p>
+      For pinned messages and rules channels, plain text wins outright. People
+      return to those messages repeatedly and often read them on a phone at small
+      size. Styling them reduces readability for every member, every time, to make a
+      single first impression.
+    </p>
+
+    <h2>Troubleshooting a nickname that will not save</h2>
+    <p>
+      If Discord refuses a nickname or silently reverts it, work through four
+      causes in order. First, length: a name that exceeds the server’s limit is
+      rejected without much explanation, so shorten it by a few characters. Second,
+      channel restrictions do not apply to nicknames but do apply to channel names,
+      and people often confuse the two fields while editing.
+    </p>
+    <p>
+      Third, permission. On a server where nickname changes are restricted, the
+      field accepts the text and then discards it, which looks like a styling
+      failure but is an account permission. Fourth, and least obvious, some styles
+      include characters that the client normalises on save — particularly sequences
+      with stacked combining marks — so the saved name looks truncated rather than
+      rejected.
+    </p>
+    <p>
+      A quick way to isolate the cause is to paste the same text into a message
+      field. If the message accepts and displays it correctly, the characters are
+      fine and the problem is length or permissions in the name field. If the
+      message also mangles it, the style itself is the problem and a simpler family
+      will fix it.
+    </p>
+
+    <h2>Readability in a busy member list</h2>
+    <p>
+      A Discord server is a dense interface: names sit in a narrow column beside
+      avatars, role colours and status dots, often on a dark background where thin
+      strokes disappear. Styles that read well in isolation can fail here. Script and
+      gothic families have the thinnest strokes and lose the most contrast at small
+      sizes, while bold and double-struck hold their weight.
+    </p>
+    <p>
+      Dark mode is worth a specific check, because a glyph that looks crisp on white
+      can look fuzzy on a near-black background. Bold and small caps survive the
+      switch best; enclosed characters such as squared letters can show visible
+      outlines that clash with the theme.
+    </p>
+    <p>
+      If your name sits next to a role colour, remember the colour is already
+      carrying visual weight. Adding a heavy style on top of a coloured role makes
+      the member list noisy for everyone on the server, not just for you.
+    </p>
+
+    <h2>Applying a nickname cleanly</h2>
+    <p>
+      Type the name above, copy a style, then open User Settings → Profiles and
+      paste into the server nickname field. Alternatively, right-click your name in
+      the member list of that server and choose Edit Server Profile, which changes
+      the nickname for that server only. Pasting from the clipboard usually
+      preserves the characters exactly; if the client pastes rich text instead,
+      paste into a plain text field first and copy again from there.
+    </p>
+    <p>
+      Save the two or three nicknames you rotate through to your favorites so you
+      are not rebuilding them each time. If you also style for Instagram, the
+      <a href="/instagram-fonts/">instagram fonts</a> page covers which styles
+      survive that platform’s stricter text cleaning, and
+      <a href="/fonts-copy-paste/">fonts copy paste</a> explains the clipboard
+      fallback when a copy button is blocked.
     </p>
   </article>
 

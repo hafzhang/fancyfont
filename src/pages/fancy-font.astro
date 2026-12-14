@@ -3,82 +3,216 @@ import Base from "../layouts/Base.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import StickyInput from "../components/StickyInput.astro";
 import HeroSamples from "../components/HeroSamples.astro";
-import CategoryCards from "../components/CategoryCards.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import Faq from "../components/Faq.astro";
 import InternalLinks from "../components/InternalLinks.astro";
-import { PAGE_BY_SLUG } from "../lib/content.ts";
+import { PAGE_BY_SLUG, SUBSET_BY_PAGE } from "../lib/content.ts";
 const page = PAGE_BY_SLUG["fancy-font"];
+const styles = SUBSET_BY_PAGE["fancy-font"];
 ---
 <Base page={page}>
   <Breadcrumb items={page.breadcrumb} />
   <header class="hero">
     <h1>{page.h1}</h1>
     <p class="lede">
-      Browse 110 fancy font styles grouped by type — cursive, bold, italic, gothic,
-      bubble, square, double-struck, small caps and more. See a sample of each, then
-      copy the one that fits your text.
+      Cursive, bold, italic, gothic, bubble, square, double-struck, small caps and
+      more — browsable by type, with what each family is actually good for and
+      where it falls apart.
     </p>
     <HeroSamples />
   </header>
 
   <StickyInput enableCounter={page.enableCounter} max={150} />
-  <StyleGrid />
-  <CategoryCards />
+  <StyleGrid variant="subset" styleIds={styles} label="Styles across every family" sub="36 picks covering the main looks" />
 
   <hr class="sep" />
 
   <article class="prose">
-    <h2>The 12 style categories</h2>
+    <h2>Twelve families, one decision</h2>
     <p>
-      Every style on FancyFont belongs to one of 12 categories, so you can jump
-      straight to the look you want. Click a category card above to filter the full
-      list to just that group and scroll to it.
-    </p>
-    <ul>
-      <li><strong>Cursive</strong> — handwritten, flowing script from the mathematical script block. Elegant for names and short phrases.</li>
-      <li><strong>Bold</strong> — heavy serif and sans-serif bold, built for impact in captions and headings.</li>
-      <li><strong>Italic</strong> — slanted serif and sans serif, a quieter way to emphasize a word.</li>
-      <li><strong>Gothic</strong> — blackletter fraktur, high drama for short names and single words.</li>
-      <li><strong>Bubble</strong> — letters inside circles, playful and wide, best for short text.</li>
-      <li><strong>Square</strong> — letters inside squares, a structured, badge-like look.</li>
-      <li><strong>Double-struck</strong> — outlined, academic-looking characters that render very reliably.</li>
-      <li><strong>Small caps</strong> — compact uppercase-style letters, professional and easy to read.</li>
-      <li><strong>Super &amp; sub script</strong> — tiny raised or lowered letters for formulas and playful emphasis.</li>
-      <li><strong>Upside down</strong> — flipped and reversed text for jokes and attention.</li>
-      <li><strong>Fullwidth</strong> — wide spaced-out characters that stand out in a feed.</li>
-      <li><strong>Glitch &amp; symbols</strong> — strikethrough, underline, zalgo and decorative frames for edge and styling.</li>
-    </ul>
-
-    <h2>How to choose a style that fits</h2>
-    <p>
-      Readability should guide the choice. Short words and names can carry the most
-      decorative styles — gothic, bubble, square — because a single word stays
-      legible even when heavily styled. Longer sentences and captions stay cleaner in
-      cursive, bold, italic or small caps, where the letter shapes stay familiar.
-      For usernames and bios, pick a style tagged “IG safe”; for jokes and visual
-      punch, upside down or a light sparkle frame works without hurting readability
-      too much.
+      Every style on this site belongs to one of twelve families, and the families
+      exist because they solve different problems. A family is not a difficulty
+      level — gothic is not “more advanced” than bold — it is a trade between
+      personality and legibility. The table below is the short version; the
+      sections after it explain the trade each family makes.
     </p>
 
-    <h2>What each card tells you</h2>
+    <table>
+      <thead>
+        <tr><th>Family</th><th>Personality</th><th>Best for</th><th>Avoid for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cursive</td><td>Handwritten, warm, elegant</td><td>Names, short hooks, bios</td><td>Long sentences, small UI text</td></tr>
+        <tr><td>Bold</td><td>Loud, confident</td><td>Emphasis, headlines, nicknames</td><td>Whole paragraphs</td></tr>
+        <tr><td>Italic</td><td>Quiet emphasis</td><td>Single words, subtle accent</td><td>Anything needing strong contrast</td></tr>
+        <tr><td>Gothic</td><td>Blackletter, dramatic</td><td>One name, one word, a brand mark</td><td>Anything longer than four words</td></tr>
+        <tr><td>Bubble</td><td>Playful, wide</td><td>Short greetings, cute bios</td><td>Professional contexts</td></tr>
+        <tr><td>Square</td><td>Badge-like, structured</td><td>Labels, tags, short titles</td><td>Flowing text</td></tr>
+        <tr><td>Double-struck</td><td>Academic, minimal outline</td><td>Handles, clean bios</td><td>Very small sizes</td></tr>
+        <tr><td>Small caps</td><td>Compact, professional</td><td>Roles, captions, resumes</td><td>Screaming emphasis</td></tr>
+        <tr><td>Super & amp; sub</td><td>Tiny, technical, playful</td><td>Footnote jokes, compact bios</td><td>Accessibility-critical text</td></tr>
+        <tr><td>Upside down</td><td>Prank, visual gag</td><td>Jokes, reversed headings</td><td>Anything meant to be read quickly</td></tr>
+        <tr><td>Fullwidth</td><td>Wide, spacious, loud</td><td>Short labels, feed-stopping hooks</td><td>Long text, narrow layouts</td></tr>
+        <tr><td>Glitch & amp; symbols</td><td>Edge, texture, decoration</td><td>Short words, stylistic accents</td><td>Bios and usernames on strict platforms</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Why some letters look different from the rest</h2>
     <p>
-      Every card shows a live preview that updates as you type, the style name, and a
-      compatibility tag. “IG safe” means the style is built from stable Unicode
-      ranges and survives pasting on most platforms. “IG may filter” means it uses
-      combining marks or less common characters that some apps strip on save. Under
-      the preview, a short note explains which Unicode range the style uses — useful
-      when you want to understand why a style behaves a certain way.
+      Unicode does not contain a complete styled alphabet for every family. Where a
+      glyph is missing, the character stays in its original form, which is why some
+      outputs have one or two letters that break the pattern. A script alphabet
+      without a proper lowercase “q” shows a plain q; a fraktur set without a
+      styled capital “C” shows a plain C in an otherwise blackletter word.
+    </p>
+    <p>
+      This is a property of the standard, not a bug in the converter. It is also why
+      testing with the actual words you plan to use matters more than testing with
+      the alphabet: a name containing a missing glyph will have a visible seam,
+      while a name that avoids it will look uniform.
     </p>
 
-    <h2>Try it with your own text</h2>
+    <h2>Digits and punctuation</h2>
     <p>
-      Type your text in the box at the top and every card updates at once. When you
-      find the right one, click Copy. The <a href="/fancy-font-generator/">fancy
-      font generator</a> page explains how the conversion actually works under the
-      hood, and the <a href="/fonts-copy-paste/">fonts copy paste</a> guide covers
-      what to do if a particular app rejects the characters or pastes them
-      differently than expected.
+      Letter styling and digit styling are separate. Many families have styling for
+      A–Z and a–z but leave 0–9 untouched, so a name like “Studio 54” comes out with
+      styled letters and plain numerals. Styles that do include digits — circled,
+      squared and the mathematical families — handle numbers consistently, which is
+      worth checking if your name or bio contains a year.
+    </p>
+    <p>
+      Punctuation almost never converts. Periods, commas, hyphens and apostrophes
+      stay as they are, which is generally what you want: styled punctuation tends
+      to look like noise. The exception is decorative families that deliberately
+      wrap or flank text, where brackets and symbols are part of the effect.
+    </p>
+
+    <h2>Choosing by length</h2>
+    <p>
+      Length is the most reliable selector, because legibility degrades predictably
+      as a styled run gets longer. One to three words can carry almost anything:
+      gothic, bubble, square, fullwidth, even a sparkle frame. Four to eight words
+      want bold, cursive or double-struck, which keep letter shapes distinct at
+      reading distance. Beyond eight words, drop to small caps or plain text with a
+      single styled word as an accent.
+    </p>
+    <p>
+      This is why a bio that looks stunning as a design mockup can feel loud in
+      practice: the mockup had two words, the real bio has six.
+    </p>
+
+    <h2>Pairing two styles</h2>
+    <p>
+      If you use two styles in one block, the safe pairing is a decorative heading
+      over a restrained body — cursive name with small caps role, or gothic title
+      with plain supporting line. The unsafe pairing is two decorative styles
+      competing: bubble over fullwidth, gothic over square. The eye needs one place
+      to land, and two loud elements cancel each other out.
+    </p>
+    <p>
+      Weight is the other axis. Bold with plain reads as emphasis. Italic with plain
+      reads as a whisper. Bold with gothic reads as a shout in a small room — useful
+      once, tiring if it is your permanent profile.
+    </p>
+
+    <h2>Why these blocks exist at all</h2>
+    <p>
+      The styled alphabets were not created for social media. Mathematical
+      alphanumerics were encoded so that formulas could express bold vectors, script
+      tensors and blackletter Lie algebras without relying on a rendering engine to
+      apply formatting. Enclosed alphanumerics came from Japanese and Chinese
+      typography, where circled numbers are a normal way to enumerate items.
+      Fullwidth forms exist because East Asian text sets every character on a
+      square grid, so Latin letters needed wide counterparts to align with kanji.
+    </p>
+    <p>
+      That history explains the quirks. The mathematical blocks have holes where a
+      letter already existed elsewhere — the script capital B, for instance, shares a
+      code point with the letterlike symbols used for constants. The enclosed blocks
+      stop at predictable points. Fullwidth punctuation behaves differently from
+      fullwidth letters. None of this was designed for a bio, which is why some words
+      come out with a seam and others come out perfect.
+    </p>
+    <p>
+      It also explains availability. Because these characters are part of the
+      standard rather than a decorative font, they are present on devices that have
+      never installed anything. That is the entire trick behind a font changer: no
+      download, no embedding, no licence. The characters travel as text, and the
+      receiving device draws them with whatever it already has.
+    </p>
+
+    <h2>Testing a style before you commit</h2>
+    <p>
+      Test with your real words, not with the alphabet. A style that looks uniform
+      on “abcdefghijklmnopqrstuvwxyz” can show a plain letter in the middle of your
+      name if that one glyph is missing from the family. Type the exact name, handle
+      or phrase you plan to publish, then scan it letter by letter for a character
+      that did not convert.
+    </p>
+    <p>
+      Second, test at the size it will actually appear. A caption renders far
+      smaller than the composer, a member list renders smaller than a profile, and a
+      story renders larger than both. If a style only works at the size you previewed
+      it, it does not work. Resize the window or check on a phone before you commit.
+    </p>
+    <p>
+      Third, test the paste, not just the preview. Some apps transform text on save,
+      so the only reliable check is to paste into the real field and look at it
+      there. This takes ten seconds and catches the majority of surprises.
+    </p>
+
+    <h2>Styles and emoji together</h2>
+    <p>
+      Emoji are unaffected by the conversion, which makes them a useful separator
+      when you want a styled name and a category in one line. The trap is stacking
+      two kinds of decoration: a gothic name inside a sparkle frame next to three
+      emoji is four visual ideas competing for the same glance. Pick one decorative
+      element and let the rest be plain.
+    </p>
+    <p>
+      A related trap is colour. Many platforms render emoji in full colour while
+      styled letters stay monochrome, so a heavily decorated line can look
+      unbalanced. If the styling is the point, skip the emoji; if the emoji is the
+      point, keep the text plain.
+    </p>
+
+    <h2>What a missing glyph actually looks like</h2>
+    <p>
+      When a device lacks a glyph, it does not crash or refuse the text. It draws a
+      fallback: usually the plain letter from a nearby font, sometimes a hollow box
+      known as tofu, occasionally a question mark inside a diamond. The result is a
+      word that is mostly styled with one conspicuously plain letter — a seam that is
+      easy to miss on the device where you made it and obvious on the device where it
+      renders.
+    </p>
+    <p>
+      Fonts differ in coverage density, which is why the same character can render on
+      one Android phone and fall back on another. Manufacturers ship different
+      system fonts and update them at different rates. Mathematical alphanumerics are
+      the most widely covered block in practice; enclosed and squared sets are
+      slightly behind; newer additions and combining marks vary the most.
+    </p>
+    <p>
+      The mitigation is boring but effective: when a style matters, preview it on the
+      oldest device your audience is likely to use. If you cannot, choose the family
+      with the broadest coverage rather than the one that looks best on your own
+      screen.
+    </p>
+
+    <h2>When a style is the wrong tool</h2>
+    <p>
+      Fancy fonts are decoration, not typography. They cannot fix a weak sentence,
+      and they actively hurt in three situations: text that must be scanned quickly,
+      text that must be searchable, and text that assistive technology must read
+      accurately. Usernames, hashtags, form fields and legal or accessibility
+      content all fall into those categories. Everything else — bios, nicknames,
+      captions, stickers, headings — is fair game.
+    </p>
+    <p>
+      The <a href="/fancy-font-generator/">fancy font generator</a> page explains
+      how the conversion works character by character, and
+      <a href="/fonts-copy-paste/">fonts copy paste</a> covers what to do when a
+      specific app pastes or rejects a style unexpectedly.
     </p>
   </article>
 
