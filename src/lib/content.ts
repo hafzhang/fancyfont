@@ -32,10 +32,10 @@ export interface PageSpec {
   isSupport?: boolean;
 }
 
-// Canonical origin. Override at build time with SITE_URL once the custom domain is
-// bound (e.g. SITE_URL=https://fancyfont.io npm run build) — never ship a canonical
-// that points at a domain you do not own.
-export const SITE = process.env.SITE_URL || "https://fancyfont.io";
+// Canonical origin. Override at build time with SITE_URL when the domain changes
+// (e.g. SITE_URL=https://fancyfont.io npm run build). Keep in sync with the `site`
+// value in astro.config.mjs.
+export const SITE = process.env.SITE_URL || "https://fancyfont-sigma.vercel.app";
 export const SITE_NAME = "FancyFont";
 // Update manually only when page content actually changes — a lastmod that moves on
 // every build is ignored by crawlers.
