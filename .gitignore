@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.astro/
+.vercel/
+
+# local artifacts
+.screenshots/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# env
+.env
+.env.*
+!.env.example

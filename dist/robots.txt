@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Allow: /*.css
-Allow: /*.js
-# Note: ?text= share-link pages (V1.1) are NOT blocked here so Google can read
-# their canonical; see PRD §8.6.
-
-Sitemap: https://fancyfont.io/sitemap.xml

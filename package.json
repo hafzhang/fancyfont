@@ -10,6 +10,9 @@
     "check:styles": "node --experimental-strip-types scripts/check-styles.ts",
     "verify": "node --experimental-strip-types scripts/verify-build.ts"
   },
+  "engines": {
+    "node": ">=22.6.0"
+  },
   "dependencies": {
     "astro": "^5.1.0"
   },
