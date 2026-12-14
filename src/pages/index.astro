@@ -1,0 +1,99 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["index"];
+---
+<Base page={page}>
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      Turn any text into 110 copy-and-paste fancy fonts — cursive, bold, gothic,
+      bubble and more. Type once, preview every style live, and copy the one you
+      like for your Instagram bio, Discord nickname or anywhere text is allowed.
+      Free, instant, and nothing to install.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>What you can do with a font changer</h2>
+    <p>
+      A font changer maps the letters you type into Unicode character sets that look
+      like different fonts. Because the result is still plain text — not an image —
+      you can paste it into apps that do not let you change fonts, like an
+      <a href="/instagram-bio-fonts/">Instagram bio</a>, a Discord display name, or
+      a social media caption. Every conversion runs locally in your browser, so your
+      text is never uploaded or stored.
+    </p>
+    <p>
+      This site ships with 110 styles across 12 categories. Twelve popular styles
+      appear by default so the most useful options are visible immediately; click
+      “Show all 110 styles” to browse the complete library grouped by category.
+      Each card shows a live preview, the style name, and a compatibility tag that
+      tells you whether it is safe for platforms like Instagram before you paste.
+    </p>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li><strong>Type.</strong> Enter your text in the box at the top. Every style updates instantly as you type.</li>
+      <li><strong>Pick.</strong> Browse the 12 popular styles, or expand the full list and jump to a category.</li>
+      <li><strong>Copy.</strong> Click the Copy button on any card, then paste it where you want it.</li>
+    </ol>
+    <p>
+      The input accepts up to 2,200 Unicode characters, counted properly so one
+      emoji equals one character. Your favorite styles and the ones you copy most
+      are saved privately in your browser under a “Favorites / Recent” bar — no
+      account needed, and nothing leaves your device.
+    </p>
+
+    <h2>Where these fonts work</h2>
+    <p>
+      Fancy text works best in display fields that accept non-ASCII characters:
+      bios, nicknames, captions, comments, stories and status text. It usually does
+      not work in usernames or handles, because most platforms restrict those to
+      basic letters and numbers. If you are styling for Instagram, see
+      <a href="/instagram-fonts/">Instagram fonts</a> for which styles survive
+      pasting and which ones the platform filters out. For Discord, see
+      <a href="/fonts-for-discord/">fonts for Discord</a> for the nickname length
+      limits and the mobile-versus-desktop rendering differences.
+    </p>
+
+    <h2>Why some styles look different after pasting</h2>
+    <p>
+      Every phone renders Unicode with its own system font, so a style can look
+      slightly different across devices. A few apps also sanitize text on save and
+      strip out styles stacked with combining marks — glitch, dense strikethrough
+      and heavy zalgo are the usual suspects. Each card is tagged “IG safe” or “IG
+      may filter” to help you choose a stable style. For captions, the
+      <a href="/instagram-caption-fonts/">Instagram caption fonts</a> guide covers
+      how to style the first three lines without breaking your hashtags.
+    </p>
+
+    <h2>Free, private, and built to be fast</h2>
+    <p>
+      FancyFont is free with no sign-up and no usage limit. There are no web fonts
+      to download — the page uses your device’s system font and keeps every text
+      field at 16px or larger so iOS does not zoom in while you type. The first
+      screen loads quickly because all 110 style names and samples are already in
+      the page, and the small amount of JavaScript only powers the live preview and
+      copy buttons. See the <a href="/privacy/">privacy policy</a> for exactly what
+      is (and is not) stored.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

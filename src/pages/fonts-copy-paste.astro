@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["fonts-copy-paste"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      Copy and paste 110 font styles anywhere. How clipboard permissions, iOS
+      long-press, Android keyboards and per-app character limits actually behave —
+      so your styled text lands intact.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>The one-click copy flow</h2>
+    <p>
+      Type your text at the top, find the style you want, and click the Copy button
+      on its card. The button reads “Copied!” for a couple of seconds to confirm,
+      then switch to Instagram, Discord or any app and paste. That is the whole
+      flow — no sign-up, no account and no limit on how many times you copy.
+    </p>
+
+    <h2>When the pasted text looks different</h2>
+    <p>
+      The clipboard can carry both plain text and a rich-text version of what you
+      copied. Some apps paste the rich version — with the original font or
+      formatting — instead of the plain Unicode characters, so the styling appears
+      to change when it lands. If that happens, use the app’s “paste without
+      formatting” option (often long-press then “Paste as plain text,” or
+      Ctrl+Shift+V on desktop) and the styled characters will come through
+      correctly.
+    </p>
+
+    <h2>Copying on iPhone and Android</h2>
+    <p>
+      On mobile, tap the Copy button to write the text to your clipboard, then
+      long-press in the target field and choose Paste. If the button is blocked —
+      which can happen in older browsers or over a non-secure connection — the tool
+      keeps the output text selected, so you can long-press the selection and use
+      the iOS or Android copy menu that appears above it. Everything you type is
+      counted in Unicode code points, so an emoji counts as one character just like
+      a letter.
+    </p>
+
+    <h2>Keyboards, autocorrect and paste</h2>
+    <p>
+      The tool listens to the input event, not individual keystrokes, so text
+      entered through any Android keyboard — Gboard, Samsung Keyboard, SwiftKey —
+      converts the same way. Autocorrect and gesture typing keep working because we
+      do not intercept or rewrite what you type. When pasting back into an app,
+      remember that some fields strip styling on save; the compatibility tag on
+      each card tells you which styles are most likely to survive.
+    </p>
+
+    <h2>Apps that reject the characters</h2>
+    <p>
+      A few apps and form fields restrict input to basic ASCII — most commonly
+      usernames, handles and search boxes. In those fields fancy Unicode characters
+      are rejected or stripped, which is expected and not a bug. These styles are
+      designed for display text: bios, nicknames, captions and statuses, where
+      non-ASCII is allowed. If a specific app will not accept a style, try a simpler
+      “IG safe” one; the <a href="/instagram-fonts/">Instagram fonts</a> and
+      <a href="/fonts-for-discord/">fonts for Discord</a> guides list the limits for
+      those platforms.
+    </p>
+
+    <h2>Combining multiple styles</h2>
+    <p>
+      Each Copy button copies one style. To mix styles in one post, copy the first,
+      paste it where you need it, then come back and copy the second — combine them
+      in your target app. The Favorites and Recent bar at the top keeps the styles
+      you use most one click away, so switching between a few looks for a caption or
+      bio is fast.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

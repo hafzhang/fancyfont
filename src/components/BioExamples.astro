@@ -1,0 +1,20 @@
+---
+import { BIO_EXAMPLES } from "../lib/content.ts";
+---
+<section class="examples" aria-label="Instagram bio examples">
+  <div class="section-label">
+    <h2>10 ready-made bio layouts</h2>
+    <span class="sub">each under 150 characters · click Copy</span>
+  </div>
+  <div class="example-list">
+    {BIO_EXAMPLES.map((ex) => (
+      <div class="example" data-example>
+        <div class="preview" data-example-text>{ex.text}</div>
+        <div class="meta">
+          <span>{ex.note}</span>
+          <button class="copy-btn" data-copy type="button">Copy</button>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

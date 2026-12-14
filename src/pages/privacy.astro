@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import Faq from "../components/Faq.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["privacy"];
+const updated = "2026-03-01";
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">Last updated: {updated}. This policy explains what FancyFont does with your data — and, more importantly, what it does not.</p>
+  </header>
+
+  <article class="prose">
+    <h2>Your text is never sent anywhere</h2>
+    <p>
+      All text conversion happens locally in your browser. When you type into the
+      input box, the letters are mapped to Unicode characters on your device and the
+      result is shown on the page. The text you enter is never sent to our server,
+      never logged, and never stored. Reloading the page or closing the tab clears
+      it immediately.
+    </p>
+
+    <h2>What is stored in your browser</h2>
+    <p>
+      If your browser allows it, two small pieces of data are saved in
+      <code>localStorage</code> on your device, under keys prefixed with
+      <code>ff:</code>: your favorited style IDs (the “Favorites” list) and the
+      styles you most recently copied (the “Recent” list). This data never leaves
+      your device, is not uploaded, and powers only the Favorites / Recent bar at
+      the top of the tool. You can clear it anytime with the “Clear” button next to
+      those lists, or by clearing your browser data for this site. If
+      <code>localStorage</code> is unavailable — for example in private browsing —
+      the Favorites and Recent features are simply hidden, and nothing is stored.
+    </p>
+
+    <h2>Cookies</h2>
+    <p>
+      FancyFont does not set any first-party cookies and does not use third-party
+      tracking cookies. The first four weeks after launch contain no analytics, no
+      ad scripts and no tracking of any kind.
+    </p>
+
+    <h2>Analytics and ads (from week 5 onward)</h2>
+    <p>
+      In or after week 5, we may add privacy-respecting analytics (such as
+      Plausible or Google Analytics 4) and clearly labeled display ads to support
+      the site. When enabled, analytics will load after the page is interactive,
+      will not be bundled with first-screen resources, and will respect standard
+      privacy controls. Ads will be clearly labeled and will not replace core
+      content. This policy will be updated to reflect exactly what is enabled and
+      how to opt out.
+    </p>
+
+    <h2>External links</h2>
+    <p>
+      The site links to Instagram, Discord and other platforms only as references in
+      the content. Clicking those links takes you to third-party services that have
+      their own privacy policies; FancyFont does not control and is not responsible
+      for their data practices.
+    </p>
+
+    <h2>Children’s privacy</h2>
+    <p>
+      FancyFont is a general-audience tool and does not knowingly collect personal
+      information from children. Because no text or personal data is uploaded, there
+      is nothing for us to store or delete on request.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      We may update this policy when we add features such as analytics or ads. The
+      “Last updated” date at the top will change, and material changes will be
+      reflected here before they take effect.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy can be sent to the address on the
+      <a href="/about/">about page</a>.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} heading="Quick answers" />}
+</Base>

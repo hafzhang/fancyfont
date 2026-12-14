@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["instagram-caption-fonts"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      Make the first three lines of your Instagram caption stand out. Copy
+      caption-safe font styles, mix them with your hashtags, and keep the whole
+      caption readable.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>The first three lines are what people see</h2>
+    <p>
+      Instagram captions allow up to 2,200 characters, but in the feed only the
+      first three lines show before the “more” cut. That makes the opening three
+      lines the most important part of your caption. Put your styled hook there — a
+      single word or short phrase in a fancy font — and let the rest of the caption
+      unfold after the tap.
+    </p>
+
+    <h2>Style the hook, keep the body plain</h2>
+    <p>
+      Long runs of stylized text get harder to read and can look like spam, so
+      convert only the word or phrase you want to emphasize. Type just that hook
+      into the converter, copy the styled version, and paste it into your caption in
+      place of the plain word. You can style several phrases separately; the rest of
+      the caption stays as normal text, which keeps it accessible and lets the
+      styled part stand out.
+    </p>
+
+    <h2>Hashtags must stay plain</h2>
+    <p>
+      Leave every hashtag as plain ASCII text. Stylized characters break hashtag
+      linking and discovery, so your tag will not be clickable or searchable.
+      Convert the words around your hashtags and keep the tags themselves as normal
+      lowercase letters. The same rule applies to usernames you mention with @ —
+      keep those plain so they stay tappable.
+    </p>
+
+    <h2>Line breaks and the “more” cut</h2>
+    <p>
+      Line breaks you add are preserved, but Instagram collapses consecutive blank
+      lines in some views. Use a single line break between your hook and the next
+      line, and keep the styled text within the first three lines so it is visible
+      without tapping “more.” A clean structure is: styled hook on line one, a plain
+      supporting line on line two, and a lead-in on line three that invites the tap.
+    </p>
+
+    <h2>Pick a caption-safe style</h2>
+    <p>
+      Use a style tagged “IG safe” so it survives when you save. Cursive, bold,
+      italic and double-struck read well at caption length; gothic and bubble are
+      better for single words because they get harder to parse over a full line. If
+      a style disappears after saving, reopen the caption and try a different safe
+      variant. For the bio above your posts, the
+      <a href="/instagram-bio-fonts/">Instagram bio fonts</a> page has the
+      150-character counter and 10 ready-made layouts to match.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

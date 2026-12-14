@@ -1,0 +1,22 @@
+---
+const { enableCounter = false, max = 150 } = Astro.props as { enableCounter?: boolean; max?: number };
+---
+<div class="input-wrap" data-input-wrap>
+  <div class="input-row">
+    <input
+      type="text"
+      data-input
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      placeholder="Type your text here…"
+      aria-label="Text to convert"
+    />
+    <button class="clear-btn" data-clear type="button" aria-label="Clear input" hidden>✕</button>
+  </div>
+  <div class="input-hint">Type to preview every style live, then click Copy on the one you like.</div>
+  {enableCounter && (
+    <div class="counter" data-counter data-max={max}>0 / {max}</div>
+  )}
+</div>

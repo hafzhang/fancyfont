@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["about"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      FancyFont is a free, fast browser tool that turns your text into 110
+      copy-and-paste Unicode font styles. Here is the story behind it and how to get
+      in touch.
+    </p>
+  </header>
+
+  <article class="prose">
+    <h2>What FancyFont is</h2>
+    <p>
+      FancyFont is a font changer: it converts the letters you type into stylized
+      Unicode characters that look like different fonts — cursive, bold, gothic,
+      bubble, double-struck and more — so you can paste them into apps that do not
+      let you change fonts. It currently offers 110 styles across 12 categories, all
+      available from day one, all rendered in the page so they work even with
+      JavaScript turned off.
+    </p>
+
+    <h2>Why it was built</h2>
+    <p>
+      Most font-changer sites are slow, cluttered with ads above the tool, or hide
+      the full style list behind multiple pages and sign-ups. FancyFont was built to
+      be the opposite: the tool is the first thing on the page, the popular styles
+      load by default, the full library is one click away, and there is no account,
+      no upload and no waiting. The first screen keeps resources small so the page
+      loads quickly, especially on mobile, and every style name and sample is already
+      in the HTML for search engines and for users who browse without JavaScript.
+    </p>
+
+    <h2>How it works</h2>
+    <p>
+      The conversion is pure Unicode mapping that runs locally in your browser.
+      Nothing is sent to a server, which keeps your text private and the tool fast.
+      The page uses your device’s system font — there are no web fonts to download —
+      and a small amount of JavaScript powers the live preview, the copy buttons,
+      and the favorites list saved on your own device. See the
+      <a href="/privacy/">privacy policy</a> for exactly what is and is not stored.
+    </p>
+
+    <h2>What it is not</h2>
+    <p>
+      FancyFont does not install fonts and does not create font files. It does not
+      collect your text, and it does not work in fields that restrict input to basic
+      ASCII — such as most usernames and handles. It is intended for display text:
+      bios, nicknames, captions, comments and statuses, where non-ASCII characters
+      are allowed.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For feedback, bug reports or questions about a style not rendering, get in
+      touch by email at <strong>hello@fancyfont.io</strong>. We read every message,
+      though we may not be able to reply to each one individually. Style requests
+      and compatibility notes are especially helpful — they help us choose which
+      Unicode ranges to add next.
+    </p>
+  </article>
+</Base>

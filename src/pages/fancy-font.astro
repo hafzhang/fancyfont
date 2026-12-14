@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["fancy-font"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      Browse 110 fancy font styles grouped by type — cursive, bold, italic, gothic,
+      bubble, square, double-struck, small caps and more. See a sample of each, then
+      copy the one that fits your text.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>The 12 style categories</h2>
+    <p>
+      Every style on FancyFont belongs to one of 12 categories, so you can jump
+      straight to the look you want. Click a category card above to filter the full
+      list to just that group and scroll to it.
+    </p>
+    <ul>
+      <li><strong>Cursive</strong> — handwritten, flowing script from the mathematical script block. Elegant for names and short phrases.</li>
+      <li><strong>Bold</strong> — heavy serif and sans-serif bold, built for impact in captions and headings.</li>
+      <li><strong>Italic</strong> — slanted serif and sans serif, a quieter way to emphasize a word.</li>
+      <li><strong>Gothic</strong> — blackletter fraktur, high drama for short names and single words.</li>
+      <li><strong>Bubble</strong> — letters inside circles, playful and wide, best for short text.</li>
+      <li><strong>Square</strong> — letters inside squares, a structured, badge-like look.</li>
+      <li><strong>Double-struck</strong> — outlined, academic-looking characters that render very reliably.</li>
+      <li><strong>Small caps</strong> — compact uppercase-style letters, professional and easy to read.</li>
+      <li><strong>Super &amp; sub script</strong> — tiny raised or lowered letters for formulas and playful emphasis.</li>
+      <li><strong>Upside down</strong> — flipped and reversed text for jokes and attention.</li>
+      <li><strong>Fullwidth</strong> — wide spaced-out characters that stand out in a feed.</li>
+      <li><strong>Glitch &amp; symbols</strong> — strikethrough, underline, zalgo and decorative frames for edge and styling.</li>
+    </ul>
+
+    <h2>How to choose a style that fits</h2>
+    <p>
+      Readability should guide the choice. Short words and names can carry the most
+      decorative styles — gothic, bubble, square — because a single word stays
+      legible even when heavily styled. Longer sentences and captions stay cleaner in
+      cursive, bold, italic or small caps, where the letter shapes stay familiar.
+      For usernames and bios, pick a style tagged “IG safe”; for jokes and visual
+      punch, upside down or a light sparkle frame works without hurting readability
+      too much.
+    </p>
+
+    <h2>What each card tells you</h2>
+    <p>
+      Every card shows a live preview that updates as you type, the style name, and a
+      compatibility tag. “IG safe” means the style is built from stable Unicode
+      ranges and survives pasting on most platforms. “IG may filter” means it uses
+      combining marks or less common characters that some apps strip on save. Under
+      the preview, a short note explains which Unicode range the style uses — useful
+      when you want to understand why a style behaves a certain way.
+    </p>
+
+    <h2>Try it with your own text</h2>
+    <p>
+      Type your text in the box at the top and every card updates at once. When you
+      find the right one, click Copy. The <a href="/fancy-font-generator/">fancy
+      font generator</a> page explains how the conversion actually works under the
+      hood, and the <a href="/fonts-copy-paste/">fonts copy paste</a> guide covers
+      what to do if a particular app rejects the characters or pastes them
+      differently than expected.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

@@ -1,0 +1,12 @@
+---
+import type { PageLink } from "../lib/content.ts";
+const { links } = Astro.props as { links: PageLink[] };
+---
+<nav class="internal-links" aria-label="Related tools">
+  <h2>Explore more font tools</h2>
+  <ul>
+    {links.map((l) => (
+      <li><a href={l.href}>{l.keyword}</a></li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["fonts-for-discord"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      Fancy fonts for Discord nicknames, channels and messages. Copy any style in
+      one click — plus the character limits, mobile display quirks and the styles
+      that hold up best across desktop and mobile.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>Where fancy fonts work in Discord</h2>
+    <p>
+      Discord accepts Unicode characters in display nicknames, so cursive, bold,
+      gothic, bubble and double-struck styles all show up in the member list and in
+      chat. Server and channel names accept them too, though with shorter limits.
+      Your account username follows Discord’s own rules and usually does not accept
+      the full range of fancy characters, so these styles are best used for the
+      per-server nickname you can change from the member list.
+    </p>
+
+    <h2>The limits you need to know</h2>
+    <ul>
+      <li><strong>Server nickname</strong> — tested on a fresh server: desktop accepts up to 32 characters for a display nickname, while the mobile member list visibly truncates anything past roughly 22 characters. Last verified 2026-12-11. If you use a nickname near the limit, check it on a phone before settling.</li>
+      <li><strong>Channel and category names</strong> — shorter than nicknames; long styled names wrap and truncate in the sidebar, especially on mobile.</li>
+      <li><strong>Messages</strong> — no practical length issue for a styled line or two, but very long runs of combining marks can break alignment in chat.</li>
+    </ul>
+
+    <h2>Desktop versus mobile rendering</h2>
+    <p>
+      This is the biggest thing to check. The Discord desktop app renders a wider
+      range of Unicode glyphs than the mobile apps, so a nickname that looks crisp
+      on desktop can appear as boxes, question marks or plain fallback letters on a
+      phone. The same applies to the voice-channel panel, which uses smaller text
+      and a tighter layout. Preview on mobile before committing, and prefer “IG
+      safe” tagged styles — they are built from stable Unicode ranges and display
+      consistently everywhere.
+    </p>
+
+    <h2>Picking the right style</h2>
+    <p>
+      For nicknames, short names in bold, cursive or double-struck hold up best
+      across the server list, member list and voice panel. Avoid glitch and heavy
+      zalgo in nicknames: they can misalign in the member list and render as broken
+      characters on some devices, which makes your name hard to read or ping. Bubble
+      and circled styles are fun but wider, so they leave less room for letters
+      before the mobile truncation kicks in.
+    </p>
+
+    <h2>Copy it over</h2>
+    <p>
+      Type your nickname at the top, find a style, and click Copy. In Discord, open
+      User Settings → Profiles (or right-click your name in a server → Edit Server
+      Profile), paste into the nickname field, and save. If the Copy button does not
+      work on an older browser, the output stays selected so you can press Ctrl+C or
+      long-press to copy manually — the same fallback described in the
+      <a href="/fonts-copy-paste/">fonts copy paste</a> guide. Save your go-to
+      nickname styles to Favorites so they are ready for the next server you join.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

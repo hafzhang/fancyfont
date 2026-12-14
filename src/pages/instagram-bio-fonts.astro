@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import BioExamples from "../components/BioExamples.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["instagram-bio-fonts"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      Stylish Instagram bio ideas that fit the 150-character limit. Type your bio,
+      watch the counter, copy a safe style — plus 10 ready-made layouts you can use
+      right now.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <BioExamples />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>The 150-character limit, counted correctly</h2>
+    <p>
+      An Instagram bio allows 150 characters, counted in Unicode code points. That
+      means one emoji counts as one character even though it is stored as more data,
+      and each line break also counts as one. The counter on this page uses the same
+      method, so the number you see matches what Instagram will accept — keep it at
+      or below 150 and it will save.
+    </p>
+
+    <h2>Styles Instagram won’t filter out</h2>
+    <p>
+      Instagram cleans text when you save a bio and strips characters it reads as
+      corrupted. The safest styles for a bio are the ones tagged “IG safe”:
+      mathematical cursive, bold, italic, gothic (fraktur), double-struck,
+      fullwidth and small caps. Styles dense with combining marks — glitch, dense
+      strikethrough, heavy zalgo — are the ones most likely to be removed and can
+      leave your bio blank. All 10 ready-made examples above use safe styles and
+      stay under 150 characters.
+    </p>
+
+    <h2>Shape your bio with line breaks</h2>
+    <p>
+      A single long line is hard to scan; two or three short lines give a bio shape
+      and rhythm. Because each line break counts as a character, a multi-line bio
+      has fewer characters available for words than a single-line one. A common,
+      clean pattern is one line for your name in a styled font, a second line for
+      your role or location, and an optional third for a single call-to-action that
+      points to the link field below the bio.
+    </p>
+
+    <h2>What to keep plain</h2>
+    <p>
+      The link field must stay a normal https URL so it stays tappable — style the
+      descriptive words around it, not the link itself. Emoji work fine and count as
+      one character each, but one or two is usually enough; too many emoji can make
+      a bio feel cluttered. Hashtags do not belong in a bio for discovery, but if you
+      include one, keep it as plain text so it stays clickable.
+    </p>
+
+    <h2>A quick styling workflow</h2>
+    <p>
+      Type your bio in the box and keep an eye on the counter. Convert the name or
+      focal word, leave the rest plain, and copy a few safe variants. Paste one into
+      Instagram’s bio field and check it renders before saving — especially on
+      mobile, where text cleaning is strictest. For captions, switch to the
+      <a href="/instagram-caption-fonts/">Instagram caption fonts</a> page to style
+      the first three lines without breaking your hashtags.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

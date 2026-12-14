@@ -1,0 +1,11 @@
+---
+import { STYLES_BY_ID } from "../lib/registry.ts";
+// A few visually distinct samples shown above the fold (purely decorative).
+const picks = ["script", "bold-serif", "italic-serif", "fraktur", "circled", "double-struck"];
+const items = picks.map((id) => STYLES_BY_ID[id].sample);
+---
+<div class="sample-row" aria-hidden="true">
+  {items.map((s) => (
+    <span>{s}</span>
+  ))}
+</div>

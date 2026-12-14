@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+import JsonLd from "../components/JsonLd.astro";
+import { buildSchemas } from "../lib/schema.ts";
+import { SITE, SITE_NAME, type PageSpec } from "../lib/content.ts";
+
+const { page } = Astro.props as { page: PageSpec };
+const url = SITE + page.path;
+const schemas = buildSchemas(page);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta name="twitter:card" content="summary" />
+
+    {schemas.map((s) => (
+      <JsonLd data={s.data} />
+    ))}
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href="/">Fancy<span class="dot">Font</span></a>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/about/">About</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </nav>
+        <p>© {year} {SITE_NAME}. Free Unicode font styles — type, pick, copy. No sign-up, no upload.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["instagram-fonts"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      Which fancy fonts actually survive Instagram? Copy 110 styles for your bio,
+      captions, stories and comments — and see at a glance which ones Instagram is
+      most likely to keep and which it filters out.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>Which styles Instagram keeps</h2>
+    <p>
+      Instagram accepts Unicode text in display fields, but it cleans text on save
+      and removes characters that look malformed. The most reliable styles come
+      from stable Unicode blocks: mathematical cursive (script), bold, italic,
+      fraktur (gothic), double-struck, fullwidth and small capitals. These display
+      consistently in bios, captions, comments and stories, and they are the styles
+      tagged “IG safe” on every card.
+    </p>
+    <p>
+      Styles that stack many combining marks — glitch text, dense strikethrough,
+      heavy zalgo and heavy underline — are the ones most likely to disappear. When
+      Instagram’s text engine reads them as corruption, the whole styled block can
+      be stripped, leaving your field blank. If a style vanishes after you save,
+      reopen it and swap to a safe tagged alternative.
+    </p>
+
+    <h2>Where you can use fancy fonts on Instagram</h2>
+    <ul>
+      <li><strong>Bio</strong> — the classic spot. The 150-character limit counts Unicode code points, so one emoji counts as one. A live counter is available on the <a href="/instagram-bio-fonts/">Instagram bio fonts</a> page, along with 10 ready-made layouts.</li>
+      <li><strong>Captions</strong> — up to 2,200 characters, but only the first three lines show in the feed. Put your styled hook there and keep hashtags as plain text. The <a href="/instagram-caption-fonts/">Instagram caption fonts</a> guide has the details.</li>
+      <li><strong>Comments</strong> — short styled replies stand out without taking over the thread.</li>
+      <li><strong>Stories and Reels text</strong> — works, but keep it short; long fancy text can wrap awkwardly in the story editor.</li>
+    </ul>
+
+    <h2>What does not work</h2>
+    <p>
+      Your Instagram username (handle) is restricted to basic letters, numbers,
+      underscores and periods, so fancy characters are rejected at signup or removed
+      silently. Hashtags must stay plain ASCII — styling them breaks the link and
+      removes them from search. Convert the words around your hashtags instead, and
+      leave the tags themselves untouched.
+    </p>
+
+    <h2>iOS, Android and rendering differences</h2>
+    <p>
+      Instagram itself does not ship fonts; it uses the system font on each device,
+      which is set by the manufacturer. A style can look slightly heavier on a
+      Samsung phone than on an iPhone, and very new Unicode characters may show as
+      boxes on older devices. Preview on the device your audience uses most before
+      publishing, and prefer a widely supported “IG safe” style for important text.
+    </p>
+
+    <h2>A fast workflow for styling</h2>
+    <p>
+      Type your text once at the top, then copy a few safe variants. Paste one into
+      your draft and check it renders before committing — especially on mobile,
+      where Instagram’s text cleaning is strictest. Save the styles you use to
+      Favorites so they are one click away next time, and use the Recent list to
+      jump straight back to what you copied last. For longer captions, see the
+      <a href="/fancy-font-generator/">fancy font generator</a> guide on how the
+      conversion works and how the clipboard fallback behaves when copy is blocked.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

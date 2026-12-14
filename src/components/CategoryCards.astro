@@ -1,0 +1,15 @@
+---
+import { CATEGORIES } from "../lib/registry.ts";
+---
+<div class="section-label">
+  <h2>Browse by category</h2>
+  <span class="sub">12 groups · click to jump to a category</span>
+</div>
+<div class="cat-cards">
+  {CATEGORIES.map((c) => (
+    <button class="cat-card" type="button" data-cat-card={c.id} aria-label={`Jump to ${c.name} styles`}>
+      <h3>{c.name}</h3>
+      <p>{c.blurb}</p>
+    </button>
+  ))}
+</div>

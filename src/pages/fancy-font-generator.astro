@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import StickyInput from "../components/StickyInput.astro";
+import HeroSamples from "../components/HeroSamples.astro";
+import CategoryCards from "../components/CategoryCards.astro";
+import StyleGrid from "../components/StyleGrid.astro";
+import Faq from "../components/Faq.astro";
+import InternalLinks from "../components/InternalLinks.astro";
+import { PAGE_BY_SLUG } from "../lib/content.ts";
+const page = PAGE_BY_SLUG["fancy-font-generator"];
+---
+<Base page={page}>
+  <Breadcrumb items={page.breadcrumb} />
+  <header class="hero">
+    <h1>{page.h1}</h1>
+    <p class="lede">
+      A free fancy font generator that runs entirely in your browser. Type once,
+      preview all 110 styles live, copy with one click — no upload, no sign-up, no
+      waiting and nothing to install.
+    </p>
+    <HeroSamples />
+  </header>
+
+  <StickyInput enableCounter={page.enableCounter} max={150} />
+  <StyleGrid />
+  <CategoryCards />
+
+  <hr class="sep" />
+
+  <article class="prose">
+    <h2>How the generator works</h2>
+    <p>
+      When you type, the generator maps each letter through Unicode character sets.
+      The letter “a” becomes 𝒶 in script, 𝐚 in bold serif, 𝔞 in fraktur, ⓐ in a
+      circle, and so on. All 110 styles are computed at once from the same text, so
+      the preview for every card updates instantly as you type. Because each output
+      is a string of real Unicode characters, it pastes as text anywhere normal text
+      goes.
+    </p>
+    <p>
+      The mapping runs entirely in your browser. Nothing is sent to a server, there
+      is no network round-trip, and the tool keeps working even if your connection
+      drops after the page has loaded. That is why it feels instant: the conversion
+      is just local character substitution, and the only work on each keystroke is
+      updating the previews on the page.
+    </p>
+
+    <h2>No font to install</h2>
+    <p>
+      A generator like this does not download or install a font file. It converts
+      your letters into Unicode characters that already exist on virtually every
+      device, so the styled text appears without anyone needing to install anything.
+      This is exactly why it works inside apps that do not let you change fonts —
+      the app never sees a custom font, it just sees text.
+    </p>
+
+    <h2>The character limit</h2>
+    <p>
+      The input accepts up to 2,200 Unicode code points, counted with the same
+      method platforms use: one emoji counts as one character even though it is
+      stored as more data. If you paste more than that, the extra is trimmed and the
+      counter turns red on pages where a counter is shown. The cap keeps conversion
+      instant even on lower-end phones — for longer text, convert it in shorter
+      chunks and paste them together in your target app.
+    </p>
+
+    <h2>Copying when the clipboard is blocked</h2>
+    <p>
+      The Copy button first tries the modern clipboard API. On older browsers or
+      non-secure connections that can fail, so the button falls back to a hidden
+      text field and the classic copy command. If both fail, the output text stays
+      selected so you can press Ctrl+C on desktop or long-press on mobile to copy it
+      manually. The <a href="/fonts-copy-paste/">fonts copy paste</a> guide walks
+      through exactly how this behaves on iOS, Android and desktop.
+    </p>
+
+    <h2>Built to load fast</h2>
+    <p>
+      There are no web fonts on the page — it uses your device’s system font. Every
+      style name and sample is already in the HTML when the page loads, so you can
+      browse all 110 styles even with JavaScript turned off; JavaScript only powers
+      the live preview and the copy buttons. All 110 styles are available from day
+      one behind the “Show all” toggle, and your favorites are saved privately on
+      your device with no account required.
+    </p>
+  </article>
+
+  {page.faq.length > 0 && <Faq items={page.faq} />}
+  {page.links.length > 0 && <InternalLinks links={page.links} />}
+</Base>

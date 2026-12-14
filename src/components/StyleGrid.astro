@@ -1,0 +1,277 @@
+---
+import { STYLES, CATEGORIES, DEFAULT_STYLE_IDS, STYLES_BY_ID } from "../lib/registry.ts";
+import StyleCard from "./StyleCard.astro";
+
+const defaults = DEFAULT_STYLE_IDS.map((id) => STYLES_BY_ID[id]).filter(Boolean);
+---
+<div data-tool>
+  {/* Favorites / Recent — client-rendered only (empty node keeps SSR clean, FR-09) */}
+  <div class="fr-bar" data-fr hidden></div>
+
+  <div class="section-label">
+    <h2>Popular styles</h2>
+    <span class="sub">12 go-to styles to start with</span>
+  </div>
+  <div class="style-grid">
+    {defaults.map((s) => (
+      <StyleCard style={s} text={s.sample} />
+    ))}
+  </div>
+
+  <button class="expand-toggle" type="button" data-expand>
+    <span class="label-closed">Show all 110 styles</span>
+    <span class="label-open">Show fewer styles</span>
+  </button>
+  <div class="filter-bar" data-filter-bar hidden>
+    Showing only <strong data-filter-name></strong>
+    <button type="button" data-filter-clear>Clear filter</button>
+  </div>
+
+  <section class="all-styles" aria-label="All font styles">
+    {CATEGORIES.map((cat) => {
+      const items = STYLES.filter((s) => s.category === cat.id);
+      return (
+        <div class="cat-group" id={`cat-${cat.id}`} data-cat={cat.id}>
+          <h3>{cat.name} <span class="muted">({items.length})</span></h3>
+          <div class="style-grid">
+            {items.map((s) => (
+              <StyleCard style={s} text={s.sample} />
+            ))}
+          </div>
+        </div>
+      );
+    })}
+  </section>
+</div>
+
+<style>
+  .filter-bar {
+    margin: 8px 0 12px; padding: 8px 12px; font-size: 14px;
+    background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .filter-bar button {
+    margin-left: auto; border: 0; background: #6d28d9; color: #fff;
+    padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  }
+</style>
+
+<script>
+  import { STYLES_BY_ID } from "../lib/registry.ts";
+
+  const MAX_INPUT = 2200;
+  const cpCount = (s: string) => Array.from(s).length;
+  const clampText = (s: string) => Array.from(s).slice(0, MAX_INPUT).join("");
+
+  const input = document.querySelector<HTMLInputElement>("[data-input]");
+  const clearBtn = document.querySelector<HTMLButtonElement>("[data-clear]");
+  const counter = document.querySelector<HTMLElement>("[data-counter]");
+  const frBar = document.querySelector<HTMLElement>("[data-fr]");
+  const expandBtn = document.querySelector<HTMLButtonElement>("[data-expand]");
+  const allStyles = document.querySelector<HTMLElement>(".all-styles");
+  const filterBar = document.querySelector<HTMLElement>("[data-filter-bar]");
+  const filterName = document.querySelector<HTMLElement>("[data-filter-name]");
+  const filterClear = document.querySelector<HTMLButtonElement>("[data-filter-clear]");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".style-card[data-style-id]"));
+
+  // ---- localStorage availability (FR-09: hide feature if unavailable) ----
+  const LS_AVAIL = (() => {
+    try { const t = "ff:probe"; localStorage.setItem(t, "1"); localStorage.removeItem(t); return true; }
+    catch { return false; }
+  })();
+  const read = (k: string): any => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+  const write = (k: string, v: any) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  // ---- render all previews from current input text ----
+  let raf = 0;
+  function render() {
+    if (!input) return;
+    const raw = input.value;
+    if (cpCount(raw) > MAX_INPUT) { input.value = clampText(raw); }
+    const text = input.value;
+    const n = cpCount(text);
+    for (const card of cards) {
+      const id = card.dataset.styleId!;
+      const st = STYLES_BY_ID[id];
+      const pv = card.querySelector<HTMLElement>("[data-style-preview]");
+      if (st && pv) pv.textContent = n ? st.convert(text) : st.sample;
+    }
+    // disable copy only for style-card buttons (bio example buttons stay enabled)
+    const empty = n === 0;
+    document.querySelectorAll<HTMLButtonElement>(".style-card [data-copy]").forEach((b) => {
+      b.disabled = empty;
+      if (empty) b.classList.remove("copied");
+    });
+    if (clearBtn) clearBtn.hidden = empty;
+    if (counter) {
+      const max = parseInt(counter.dataset.max || "0", 10);
+      counter.textContent = `${n} / ${max}`;
+      counter.classList.toggle("over", max > 0 && n > max);
+    }
+  }
+  function scheduleRender() { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }
+
+  // ---- copy (3-tier fallback: clipboard API → execCommand → manual select) ----
+  async function copyText(t: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; }
+    } catch { /* fall through */ }
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function flashCopied(btn: HTMLButtonElement) {
+    const orig = btn.dataset.origLabel || (btn.dataset.origLabel = btn.textContent || "Copy");
+    btn.classList.add("copied"); btn.textContent = "Copied!";
+    setTimeout(() => { btn.classList.remove("copied"); btn.textContent = orig; }, 1600);
+  }
+  document.addEventListener("click", async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-copy]");
+    if (!btn) return;
+    const scope = btn.closest(".style-card, .example");
+    const textEl = scope?.querySelector<HTMLElement>("[data-style-preview], [data-example-text]");
+    const t = textEl?.textContent || "";
+    if (!t) return;
+    const ok = await copyText(t);
+    if (ok) {
+      flashCopied(btn);
+      // record recent
+      const card = scope?.closest(".style-card");
+      if (card) recordRecent(card.dataset.styleId!);
+    } else {
+      // manual-select fallback: select the output text so the user can Ctrl+C / long-press
+      const range = document.createRange(); range.selectNodeContents(textEl!);
+      const sel = window.getSelection(); sel?.removeAllRanges(); sel?.addRange(range);
+      btn.textContent = "Press Ctrl+C";
+      setTimeout(() => { btn.textContent = btn.dataset.origLabel || "Copy"; }, 2000);
+    }
+  });
+
+  // ---- input wiring ----
+  input?.addEventListener("input", scheduleRender);
+  clearBtn?.addEventListener("click", () => { input!.value = ""; render(); input!.focus(); });
+  // ?text= prefill (canonical stays self-referencing; share-link UI is V1.1)
+  try {
+    const q = new URLSearchParams(location.search).get("text");
+    if (q && input && cpCount(input.value) === 0) { input.value = clampText(q); render(); }
+  } catch { /* ignore */ }
+
+  // ---- expand / collapse (session memory, PRD FR-04) ----
+  const setExpanded = (on: boolean) => {
+    document.body.classList.toggle("show-all", on);
+    try { sessionStorage.setItem("ff:showall", on ? "1" : "0"); } catch {}
+  };
+  expandBtn?.addEventListener("click", () => {
+    const on = !document.body.classList.contains("show-all");
+    setExpanded(on);
+    if (on) { clearFilter(); allStyles?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  try { if (sessionStorage.getItem("ff:showall") === "1") setExpanded(true); } catch {}
+
+  // ---- category filter + scroll ----
+  const catNames: Record<string, string> = {};
+  document.querySelectorAll<HTMLElement>(".cat-group").forEach((g) => {
+    const h = g.querySelector("h3"); if (h) catNames[g.dataset.cat!] = h.childNodes[0].textContent?.trim() || g.dataset.cat!;
+  });
+  function applyFilter(cat: string | null) {
+    setExpanded(true);
+    document.querySelectorAll<HTMLElement>(".cat-group").forEach((g) => {
+      g.hidden = cat !== null && g.dataset.cat !== cat;
+    });
+    if (filterBar) filterBar.hidden = cat === null;
+    if (filterName && cat) filterName.textContent = catNames[cat] || cat;
+  }
+  function clearFilter() {
+    document.querySelectorAll<HTMLElement>(".cat-group").forEach((g) => { g.hidden = false; });
+    if (filterBar) filterBar.hidden = true;
+  }
+  filterClear?.addEventListener("click", clearFilter);
+  document.querySelectorAll<HTMLButtonElement>("[data-cat-card]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const cat = b.dataset.catCard!;
+      applyFilter(cat);
+      document.getElementById(`cat-${cat}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // ---- favorites + recent (localStorage, "ff:" prefix) ----
+  const favIds: Set<string> = new Set(LS_AVAIL ? (read("ff:favs") as string[]) || [] : []);
+  let recent: { id: string; ts: number }[] = LS_AVAIL ? (read("ff:recent") as any[]) || [] : [];
+  let frTab: "fav" | "recent" = "fav";
+
+  function syncFavButtons() {
+    document.querySelectorAll<HTMLButtonElement>("[data-fav]").forEach((b) => {
+      const card = b.closest(".style-card"); const id = card?.dataset.styleId;
+      const on = !!id && favIds.has(id);
+      b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "★" : "☆";
+      card?.classList.toggle("fav", on);
+    });
+  }
+  function recordRecent(id: string) {
+    if (!LS_AVAIL) return;
+    recent = recent.filter((r) => r.id !== id);
+    recent.unshift({ id, ts: Date.now() });
+    recent = recent.slice(0, 5);
+    write("ff:recent", recent); renderFr();
+  }
+  function toggleFav(id: string) {
+    if (!LS_AVAIL) return;
+    if (favIds.has(id)) favIds.delete(id); else favIds.add(id);
+    write("ff:favs", Array.from(favIds));
+    syncFavButtons(); renderFr();
+  }
+  function chipLabel(id: string) {
+    const card = cards.find((c) => c.dataset.styleId === id);
+    return card?.querySelector(".style-name")?.textContent || id;
+  }
+  function renderFr() {
+    if (!frBar || !LS_AVAIL) { if (frBar) frBar.hidden = true; return; }
+    frBar.hidden = false;
+    const list = frTab === "fav" ? Array.from(favIds) : recent.map((r) => r.id);
+    const empty = list.length === 0;
+    const title = frTab === "fav" ? "Favorites" : "Recent";
+    frBar.innerHTML = `
+      <div class="fr-tabs" role="tablist">
+        <button class="fr-tab" role="tab" data-fr-tab="fav" aria-selected="${frTab === "fav"}">★ Favorites</button>
+        <button class="fr-tab" role="tab" data-fr-tab="recent" aria-selected="${frTab === "recent"}">⧗ Recent</button>
+      </div>
+      ${empty ? `<span class="fr-empty">No ${title.toLowerCase()} yet — copy a style to add it here.</span>`
+        : `<span class="fr-chips" style="display:flex;flex-wrap:wrap;gap:6px">${list.map((id) =>
+          `<button type="button" class="fr-chip" data-fr-go="${id}" style="border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer">${chipLabel(id)}</button>`).join("")}</span>`}
+      ${!empty ? `<button type="button" class="fr-clear" data-fr-clear>Clear</button>` : ""}
+    `;
+  }
+  frBar?.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    const tab = t.closest<HTMLButtonElement>("[data-fr-tab]");
+    if (tab) { frTab = tab.dataset.frTab as "fav" | "recent"; renderFr(); return; }
+    const go = t.closest<HTMLButtonElement>("[data-fr-go]");
+    if (go) {
+      const id = go.dataset.frGo!;
+      clearFilter(); setExpanded(true);
+      const card = cards.find((c) => c.dataset.styleId === id);
+      card?.scrollIntoView({ behavior: "smooth", block: "center" });
+      card?.animate([{ boxShadow: "0 0 0 3px #6d28d9" }, { boxShadow: "" }], { duration: 1200 });
+      return;
+    }
+    if (t.closest("[data-fr-clear]")) {
+      if (frTab === "fav") { favIds.clear(); write("ff:favs", []); syncFavButtons(); }
+      else { recent = []; write("ff:recent", []); }
+      renderFr();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-fav]");
+    if (!b) return;
+    const card = b.closest(".style-card"); if (!card) return;
+    toggleFav(card.dataset.styleId!);
+  });
+
+  // init
+  render();
+  syncFavButtons();
+  renderFr();
+</script>

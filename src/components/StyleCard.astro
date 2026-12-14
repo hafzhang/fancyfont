@@ -1,0 +1,22 @@
+---
+import type { FontStyle } from "../lib/registry.ts";
+const { style, text } = Astro.props as { style: FontStyle; text: string };
+const igLabel =
+  style.ig === "safe" ? "IG safe"
+  : style.ig === "risky" ? "IG may filter"
+  : "Not for usernames";
+---
+<div class="style-card" data-style-id={style.id}>
+  <div class="style-main">
+    <div class="style-preview" data-style-preview>{text}</div>
+    {style.charsNote ? <span class="card-note">{style.charsNote}</span> : null}
+  </div>
+  <div class="style-meta">
+    <div class="style-name">{style.name}</div>
+    <span class:list={["compat", style.ig]}>{igLabel}</span>
+    <div class="card-actions">
+      <button class="fav-btn" data-fav type="button" aria-pressed="false" aria-label={`Favorite ${style.name}`}>☆</button>
+      <button class="copy-btn" data-copy type="button" disabled>Copy</button>
+    </div>
+  </div>
+</div>

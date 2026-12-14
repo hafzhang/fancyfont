@@ -1,0 +1,21 @@
+{
+  "name": "fancyfont",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check:styles && astro build",
+    "preview": "astro preview",
+    "check:styles": "node --experimental-strip-types scripts/check-styles.ts",
+    "verify": "node --experimental-strip-types scripts/verify-build.ts"
+  },
+  "dependencies": {
+    "astro": "^5.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "esbuild@0.25.12": true,
+    "sharp@0.34.5": true
+  }
+}

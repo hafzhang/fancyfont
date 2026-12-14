@@ -1,0 +1,16 @@
+---
+import type { FaqItem } from "../lib/content.ts";
+const { items, heading = "Frequently asked questions" } = Astro.props as {
+  items: FaqItem[];
+  heading?: string;
+};
+---
+<section class="faq" aria-label={heading}>
+  <h2>{heading}</h2>
+  {items.map((f, i) => (
+    <details>
+      <summary id={`faq-q-${i}`}>{f.q}</summary>
+      <div class="faq-a" aria-labelledby={`faq-q-${i}`}>{f.a}</div>
+    </details>
+  ))}
+</section>
